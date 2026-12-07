@@ -21,8 +21,8 @@
 - name: 심박수 존 계산기
   url: /ko/hr-zones/
   badge: 피트니스
-  short: 카르보넨(Karvonen) 5단계 심박수 존
-  description: 최대·안정시 심박수 또는 나이를 입력해 카르보넨 공식 기반 5단계 훈련 심박수(bpm)를 계산합니다.
+  short: 카르보넨 · 역치심박(LTHR) 5단계 존
+  description: 최대·안정시 심박수(카르보넨) 또는 젖산 역치 심박수(LTHR)를 입력해 5단계 훈련 심박수(bpm)를 계산합니다.
 - name: 스플릿 계산기
   url: /ko/splits/
   badge: 러닝

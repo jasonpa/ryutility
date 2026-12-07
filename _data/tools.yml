@@ -21,8 +21,8 @@
 - name: Heart Rate Zone Calculator
   url: /hr-zones/
   badge: Fitness
-  short: Karvonen training zones in bpm
-  description: Calculate your five heart rate training zones with the Karvonen method, from your max and resting heart rate or your age.
+  short: Karvonen & LTHR training zones in bpm
+  description: Calculate your five heart rate training zones using the Karvonen (max/resting HR or age) or Joe Friel LTHR method.
 - name: Splits Calculator
   url: /splits/
   badge: Running

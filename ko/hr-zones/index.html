@@ -1,31 +1,51 @@
 ---
 layout: default
 lang: ko
-title: 심박수 존 계산기 — 카르보넨(Karvonen) 방식
-description: 최대 심박수와 안정시 심박수(또는 나이)를 입력해 카르보넨 공식 기반 5단계 러닝 훈련 심박수 존(bpm)을 계산합니다.
+title: 심박수 존 계산기 — 카르보넨(Karvonen) & 역치심박(LTHR)
+description: 최대·안정시 심박수(카르보넨) 또는 젖산 역치 심박수(LTHR)를 입력해 5단계 러닝 훈련 심박수 존(bpm)을 계산합니다.
 permalink: /ko/hr-zones/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-07
+last_modified_at: 2026-12-07
 ---
 <div class="tool-wrap">
   <div class="tool-heading">
     <h1>심박수 존 계산기</h1>
-    <p>카르보넨(Karvonen, 예비심박수) 공식으로 5단계 훈련 심박수(bpm)를 계산합니다.</p>
+    <p>카르보넨(예비심박수) 또는 Joe Friel 젖산 역치 심박수(LTHR) 기준으로 5단계 훈련 심박수(bpm)를 계산합니다.</p>
     {% include page-updated.html %}
   </div>
 
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
-      <label for="hr-max">최대 심박수 (bpm)</label>
-      <input type="number" id="hr-max" min="120" max="230" value="185" placeholder="185">
-      <div class="quick-buttons" style="align-items:center">
-        <span style="font-size:12px;color:var(--text-secondary)">또는 나이로 추정 (최대 심박수를 비워두면 적용):</span>
-        <input type="number" id="age" min="10" max="99" placeholder="40" style="width:60px" aria-label="나이">
+      <fieldset>
+        <legend>계산 방식</legend>
+        <div class="radio-group">
+          <label><input type="radio" name="hr-method" value="karvonen" checked><span>카르보넨 (최대·안정)</span></label>
+          <label><input type="radio" name="hr-method" value="lthr"><span>역치 심박 (LTHR)</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div id="karvonen-fields">
+      <div class="field">
+        <label for="hr-max">최대 심박수 (bpm)</label>
+        <input type="number" id="hr-max" min="120" max="230" value="185" placeholder="185">
+        <div class="quick-buttons" style="align-items:center">
+          <span style="font-size:12px;color:var(--text-secondary)">또는 나이로 추정 (최대 심박수를 비워두면 적용):</span>
+          <input type="number" id="age" min="10" max="99" placeholder="40" style="width:60px" aria-label="나이">
+        </div>
+      </div>
+      <div class="field">
+        <label for="hr-rest">안정시 심박수 (bpm, 선택)</label>
+        <input type="number" id="hr-rest" min="30" max="110" value="50" placeholder="60">
       </div>
     </div>
-    <div class="field">
-      <label for="hr-rest">안정시 심박수 (bpm, 선택)</label>
-      <input type="number" id="hr-rest" min="30" max="110" value="50" placeholder="60">
+
+    <div id="lthr-fields" hidden>
+      <div class="field">
+        <label for="hr-lthr">젖산 역치 심박수 — LTHR (bpm)</label>
+        <input type="number" id="hr-lthr" min="100" max="220" value="170" placeholder="170">
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:6px">스포츠 워치의 자동 감지 역치 심박수, 또는 30분 단독 전력주 중 후반 20분 평균 심박수(Joe Friel 필드 테스트)를 입력하세요.</p>
+      </div>
     </div>
   </form>
 
@@ -42,27 +62,37 @@ last_modified_at: 2026-11-25
   </section>
 
   <section class="tool-content">
-    <h2>카르보넨(Karvonen) 공식</h2>
-    <p>단순 최대 심박수 백분율(%Max) 대신 <strong>예비심박수(최대 − 안정시 심박수)</strong>를 사용하는 방식입니다: <em>목표 심박수 = 안정시 심박수 + (최대 심박수 − 안정시 심박수) × 운동 강도(%)</em>. 안정시 심박수가 낮은 숙련자와 초보자를 구분해 더 현실적인 훈련 존을 제공합니다.</p>
+    <h2>두 가지 심박수 존 계산 방식</h2>
+    <p><strong>카르보넨(Karvonen) 공식</strong>은 단순 최대 심박수 백분율(%Max) 대신 <strong>예비심박수(최대 − 안정시 심박수)</strong>를 사용합니다: <em>목표 심박수 = 안정시 심박수 + (최대 심박수 − 안정시 심박수) × 운동 강도(%)</em>. 안정시 심박수가 낮은 숙련자와 초보자를 구분해 더 현실적인 훈련 존을 제공합니다.</p>
     <ul>
       <li><strong>최대 심박수 추정</strong>: 나이를 입력하면 전통적인 "220 − 나이" 대신 연구 정확도가 더 높은 <strong>Tanaka 공식(208 − 0.7 × 나이)</strong>을 적용합니다.</li>
       <li><strong>안정시 심박수를 비워두면</strong> 자동으로 단순 최대 심박수 비율(%Max)로 계산됩니다.</li>
     </ul>
 
+    <p><strong>역치 심박수(LTHR — Joe Friel 러닝 기준)</strong>는 추정 오차가 큰 최대 심박수 대신, 약 45~60분간 유지할 수 있는 <strong>젖산 역치 심박수(LTHR)</strong>를 100% 기준점으로 삼아 5단계 존을 나눕니다.</p>
+    <ul>
+      <li><strong>조깅 / 이지 (Easy)</strong> — LTHR의 85% 미만 (&lt;85%)</li>
+      <li><strong>존 2 (유산소 기반)</strong> — LTHR의 85–89%</li>
+      <li><strong>템포 (Tempo)</strong> — LTHR의 90–94%</li>
+      <li><strong>역치 (Threshold)</strong> — LTHR의 95–99%</li>
+      <li><strong>최대산소섭취량 (VO2max)</strong> — LTHR의 100–106%+ (Friel 5a/5b/5c 통합)</li>
+    </ul>
+    <p>예시(LTHR 170 bpm): 이지 &lt;145 bpm · 존 2 145–151 bpm · 템포 153–160 bpm · 역치 162–168 bpm · VO2max 170–180+ bpm. <a href="{{ '/ko/run/' | relative_url }}">훈련 존 계산기(VDOT)</a>에서도 동일한 두 방식을 선택할 수 있습니다.</p>
+
     <h2>각 존의 훈련 목적</h2>
     <ul>
-      <li><strong>Jog / Easy (50–60%)</strong> — 회복 조깅, 워밍업</li>
-      <li><strong>Zone 2 (60–70%)</strong> — 대화가 가능한 수준의 유산소 기반 훈련(미토콘드리아·지방 대사 발달)</li>
-      <li><strong>Tempo (75–85%)</strong> — 약간 힘들지만 유지 가능한 지속주 강도</li>
-      <li><strong>Threshold (83–90%)</strong> — 약 1시간 전력 질주에 해당하는 젖산 역치 강도</li>
-      <li><strong>VO2max (90–100%)</strong> — 3~5분 고강도 인터벌로 최대산소섭취량 향상</li>
+      <li><strong>조깅 / 이지 (Easy)</strong> — 회복 조깅, 워밍업</li>
+      <li><strong>존 2 (유산소 기반)</strong> — 대화가 가능한 수준의 유산소 기반 훈련(미토콘드리아·지방 대사 발달)</li>
+      <li><strong>템포 (Tempo)</strong> — 약간 힘들지만 유지 가능한 지속주 강도</li>
+      <li><strong>역치 (Threshold)</strong> — 약 1시간 전력 질주에 해당하는 젖산 역치 강도</li>
+      <li><strong>VO2max</strong> — 3~5분 고강도 인터벌로 최대산소섭취량 향상</li>
     </ul>
   </section>
 
   {% include related-tools.html %}
 </div>
 
-<script src="{{ '/assets/js/calc.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 const $ = id => document.getElementById(id)
 const ZONE_COLORS = { jog: '#22c55e', zone2: '#06b6d4', tempo: '#f59e0b', threshold: '#ef4444', vo2max: '#8b5cf6' }
@@ -74,22 +104,54 @@ const KO_LABELS = {
   vo2max: '최대산소섭취량 (VO2max)'
 }
 
+function getHrMethod() {
+  return document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
+}
+
+function updateMethodVisibility(method) {
+  $('karvonen-fields').hidden = method === 'lthr'
+  $('lthr-fields').hidden = method !== 'lthr'
+}
+
 function render() {
-  const explicitMax = parseInt($('hr-max').value, 10)
-  const age = parseInt($('age').value, 10)
-  const hrMax = !isNaN(explicitMax) ? explicitMax : (!isNaN(age) ? estimateMaxHr(age) : null)
-  const rest = parseInt($('hr-rest').value, 10)
-  const hrRest = isNaN(rest) ? 0 : rest
+  const method = getHrMethod()
+  updateMethodVisibility(method)
   const table = $('zones-table')
   const empty = $('empty-msg')
 
-  if (!hrMax || hrMax <= hrRest) { table.hidden = true; $('share-row').hidden = true; empty.hidden = false; return }
+  let zones = null
+  if (method === 'lthr') {
+    const lthr = parseInt($('hr-lthr').value, 10)
+    if (!isNaN(lthr) && lthr >= 100 && lthr <= 230) {
+      zones = hrZonesFromLthr(lthr)
+    } else {
+      empty.textContent = '심박수 존을 보려면 젖산 역치 심박수(100–230 bpm)를 입력하세요.'
+    }
+  } else {
+    const explicitMax = parseInt($('hr-max').value, 10)
+    const age = parseInt($('age').value, 10)
+    const hrMax = !isNaN(explicitMax) ? explicitMax : (!isNaN(age) ? estimateMaxHr(age) : null)
+    const rest = parseInt($('hr-rest').value, 10)
+    const hrRest = isNaN(rest) ? 0 : rest
+    if (hrMax && hrMax > hrRest) {
+      zones = hrZones(hrMax, hrRest)
+    } else {
+      empty.textContent = '심박수 존을 보려면 최대 심박수 또는 나이를 입력하세요.'
+    }
+  }
 
-  $('zones-body').innerHTML = hrZones(hrMax, hrRest).map(z => `
+  if (!zones || !zones.length) {
+    table.hidden = true
+    $('share-row').hidden = true
+    empty.hidden = false
+    return
+  }
+
+  $('zones-body').innerHTML = zones.map(z => `
     <tr>
       <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${ZONE_COLORS[z.key]};margin-right:6px"></span>${KO_LABELS[z.key] || z.label}</td>
-      <td>${z.pct[0]}–${z.pct[1]}%</td>
-      <td><strong>${z.low}–${z.high} bpm</strong></td>
+      <td>${formatHrPct(z.pct, method)}</td>
+      <td><strong>${formatHrRange(z)}</strong></td>
     </tr>`).join('')
   table.hidden = false
   $('share-row').hidden = false
@@ -98,6 +160,15 @@ function render() {
 
 function loadFromUrl() {
   const params = new URLSearchParams(window.location.search)
+  const hrmode = params.get('hrmode')
+  if (hrmode === 'lthr' || (!hrmode && params.has('lthr'))) {
+    const r = document.querySelector('input[name="hr-method"][value="lthr"]')
+    if (r) r.checked = true
+  } else if (hrmode === 'karvonen') {
+    const r = document.querySelector('input[name="hr-method"][value="karvonen"]')
+    if (r) r.checked = true
+  }
+  if (params.has('lthr')) $('hr-lthr').value = params.get('lthr')
   if (params.has('hrmax')) {
     $('hr-max').value = params.get('hrmax')
   } else if (params.has('age')) {
@@ -108,10 +179,16 @@ function loadFromUrl() {
 }
 
 $('copy-link').addEventListener('click', async () => {
+  const method = getHrMethod()
   const params = new URLSearchParams()
-  if ($('hr-max').value !== '') params.set('hrmax', $('hr-max').value)
-  else if ($('age').value !== '') params.set('age', $('age').value)
-  if ($('hr-rest').value !== '') params.set('hrrest', $('hr-rest').value)
+  if (method === 'lthr') {
+    params.set('hrmode', 'lthr')
+    if ($('hr-lthr').value !== '') params.set('lthr', $('hr-lthr').value)
+  } else {
+    if ($('hr-max').value !== '') params.set('hrmax', $('hr-max').value)
+    else if ($('age').value !== '') params.set('age', $('age').value)
+    if ($('hr-rest').value !== '') params.set('hrrest', $('hr-rest').value)
+  }
   const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`
   try {
     await navigator.clipboard.writeText(url)
@@ -123,6 +200,7 @@ $('copy-link').addEventListener('click', async () => {
 })
 
 $('calc-form').addEventListener('input', render)
+$('calc-form').addEventListener('change', render)
 loadFromUrl()
 render()
 </script>
