@@ -77,7 +77,9 @@ last_modified_at: 2026-10-28
   </section>
 
   <div class="share-row" id="share-row" hidden>
+    <button type="button" id="save-inputs" class="share-btn share-btn-primary">Save inputs</button>
     <button type="button" id="copy-link" class="share-btn">Copy share link</button>
+    <button type="button" id="clear-inputs" class="share-btn" hidden>Clear saved</button>
     <span id="copy-status" class="share-status" aria-live="polite"></span>
   </div>
 
@@ -254,6 +256,40 @@ $('calc-form').addEventListener('input', () => { markSolvedField(); render() })
 loadFromUrl()
 markSolvedField()
 render()
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'pace',
+    urlKeys: ['solve', 'hh', 'mm', 'ss', 'dist', 'dunit', 'pmm', 'pss', 'punit'],
+    read: () => ({
+      solve: document.querySelector('input[name="solve"]:checked').value,
+      hh: $('time-hh').value,
+      mm: $('time-mm').value,
+      ss: $('time-ss').value,
+      dist: $('dist').value,
+      dunit: $('dist-unit').value,
+      pmm: $('pace-mm').value,
+      pss: $('pace-ss').value,
+      punit: $('pace-unit').value,
+    }),
+    apply: s => {
+      if (s.solve === 'pace' || s.solve === 'time' || s.solve === 'distance') {
+        const radio = document.querySelector(`input[name="solve"][value="${s.solve}"]`)
+        if (radio) radio.checked = true
+      }
+      if (s.hh !== undefined && s.hh !== null) $('time-hh').value = s.hh
+      if (s.mm !== undefined && s.mm !== null) $('time-mm').value = s.mm
+      if (s.ss !== undefined && s.ss !== null) $('time-ss').value = s.ss
+      if (s.dist !== undefined && s.dist !== null) $('dist').value = s.dist
+      if (s.dunit === 'km' || s.dunit === 'mi') $('dist-unit').value = s.dunit
+      if (s.pmm !== undefined && s.pmm !== null) $('pace-mm').value = s.pmm
+      if (s.pss !== undefined && s.pss !== null) $('pace-ss').value = s.pss
+      if (s.punit === 'km' || s.punit === 'mi') $('pace-unit').value = s.punit
+    },
+    onRender: () => { markSolvedField(); render() },
+  })
+})
 </script>
 
 <script type="application/ld+json">

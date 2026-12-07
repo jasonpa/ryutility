@@ -326,7 +326,9 @@ last_modified_at: 2026-10-28
     </div>
 
     <div class="share-row" id="share-row" style="margin-top:16px" hidden>
+      <button type="button" id="save-inputs" class="share-btn share-btn-primary">Save inputs</button>
       <button type="button" id="copy-link" class="share-btn">Copy share link</button>
+      <button type="button" id="clear-inputs" class="share-btn" hidden>Clear saved</button>
       <span id="copy-status" class="share-status" aria-live="polite"></span>
     </div>
     <details class="embed-box">
@@ -653,6 +655,58 @@ document.querySelectorAll('input[name="cur-dist"]').forEach(radio => {
 })
 document.querySelectorAll('input[name="tgt-dist"]').forEach(radio => {
   radio.addEventListener('change', () => updateHoursToggle('tgt', radio.value))
+})
+
+// === SAVED INPUTS ===
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'run',
+    urlKeys: ['cdist', 'chh', 'cmm', 'css', 'tdist', 'thh', 'tmm', 'tss', 'hrmax', 'hrrest', 'lap', 'unit'],
+    read: () => ({
+      curDist: document.querySelector('input[name="cur-dist"]:checked').value,
+      curHh: document.getElementById('cur-hh').value,
+      curMm: document.getElementById('cur-mm').value,
+      curSs: document.getElementById('cur-ss').value,
+      tgtDist: document.querySelector('input[name="tgt-dist"]:checked').value,
+      tgtHh: document.getElementById('tgt-hh').value,
+      tgtMm: document.getElementById('tgt-mm').value,
+      tgtSs: document.getElementById('tgt-ss').value,
+      hrMax: document.getElementById('hr-max').value,
+      hrRest: document.getElementById('hr-rest').value,
+      lapDist: document.querySelector('input[name="lap-dist"]:checked').value,
+      dispUnit: document.querySelector('input[name="disp-unit"]:checked').value,
+    }),
+    apply: s => {
+      if (s.curDist === '5k' || s.curDist === '10k' || s.curDist === 'half' || s.curDist === 'full') {
+        const r = document.querySelector(`input[name="cur-dist"][value="${s.curDist}"]`)
+        if (r) r.checked = true
+        updateHoursToggle('cur', s.curDist)
+      }
+      if (s.curHh !== undefined && s.curHh !== null) document.getElementById('cur-hh').value = s.curHh
+      if (s.curMm !== undefined && s.curMm !== null) document.getElementById('cur-mm').value = s.curMm
+      if (s.curSs !== undefined && s.curSs !== null) document.getElementById('cur-ss').value = s.curSs
+      if (s.tgtDist === '5k' || s.tgtDist === '10k' || s.tgtDist === 'half' || s.tgtDist === 'full') {
+        const r = document.querySelector(`input[name="tgt-dist"][value="${s.tgtDist}"]`)
+        if (r) r.checked = true
+        updateHoursToggle('tgt', s.tgtDist)
+      }
+      if (s.tgtHh !== undefined && s.tgtHh !== null) document.getElementById('tgt-hh').value = s.tgtHh
+      if (s.tgtMm !== undefined && s.tgtMm !== null) document.getElementById('tgt-mm').value = s.tgtMm
+      if (s.tgtSs !== undefined && s.tgtSs !== null) document.getElementById('tgt-ss').value = s.tgtSs
+      if (s.hrMax !== undefined && s.hrMax !== null) document.getElementById('hr-max').value = s.hrMax
+      if (s.hrRest !== undefined && s.hrRest !== null) document.getElementById('hr-rest').value = s.hrRest
+      if (s.lapDist === '100' || s.lapDist === '200' || s.lapDist === '400' || s.lapDist === '800') {
+        const r = document.querySelector(`input[name="lap-dist"][value="${s.lapDist}"]`)
+        if (r) r.checked = true
+      }
+      if (s.dispUnit === 'km' || s.dispUnit === 'mile' || s.dispUnit === 'both') {
+        const r = document.querySelector(`input[name="disp-unit"][value="${s.dispUnit}"]`)
+        if (r) r.checked = true
+      }
+    },
+    onRender: render,
+  })
 })
 </script>
 
