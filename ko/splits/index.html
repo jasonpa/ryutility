@@ -66,8 +66,10 @@ last_modified_at: 2026-11-25
 
   <section aria-live="polite">
     <div class="share-row" id="share-row" hidden>
+      <button type="button" id="save-inputs" class="share-btn share-btn-primary">입력값 저장</button>
       <button type="button" id="print-btn" class="share-btn" hidden>스플릿 표 인쇄</button>
       <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
+      <button type="button" id="clear-inputs" class="share-btn" hidden>저장 초기화</button>
       <span id="copy-status" class="share-status" aria-live="polite"></span>
     </div>
     <table class="result-table" id="splits-table" hidden>
@@ -160,4 +162,35 @@ $('print-btn').addEventListener('click', () => window.print())
 $('calc-form').addEventListener('input', render)
 loadFromUrl()
 render()
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'splits',
+    urlKeys: ['dist', 'hh', 'mm', 'ss', 'split', 'strategy'],
+    read: () => ({
+      dist: document.querySelector('input[name="race-dist"]:checked').value,
+      hh: $('time-hh').value,
+      mm: $('time-mm').value,
+      ss: $('time-ss').value,
+      split: $('split-unit').value,
+      strategy: document.querySelector('input[name="strategy"]:checked').value,
+    }),
+    apply: s => {
+      if (s.dist && DIST_KM[s.dist]) {
+        const radio = document.querySelector(`input[name="race-dist"][value="${s.dist}"]`)
+        if (radio) radio.checked = true
+      }
+      if (s.hh !== undefined && s.hh !== null) $('time-hh').value = s.hh
+      if (s.mm !== undefined && s.mm !== null) $('time-mm').value = s.mm
+      if (s.ss !== undefined && s.ss !== null) $('time-ss').value = s.ss
+      if (s.split === '1' || s.split === '1.60934' || s.split === '5') $('split-unit').value = s.split
+      if (s.strategy === '0' || s.strategy === '3' || s.strategy === '6') {
+        const radio = document.querySelector(`input[name="strategy"][value="${s.strategy}"]`)
+        if (radio) radio.checked = true
+      }
+    },
+    onRender: render,
+  })
+})
 </script>

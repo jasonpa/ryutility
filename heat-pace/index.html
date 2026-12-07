@@ -47,8 +47,10 @@ last_modified_at: 2026-11-25
     </div>
 
     <div class="field" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <button type="button" id="copy-link" style="font-size:12px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-primary);cursor:pointer">Copy share link</button>
-      <span id="copy-status" style="font-size:12px;color:var(--text-secondary)" aria-live="polite"></span>
+      <button type="button" id="save-inputs" class="share-btn share-btn-primary">Save inputs</button>
+      <button type="button" id="copy-link" class="share-btn">Copy share link</button>
+      <button type="button" id="clear-inputs" class="share-btn" hidden>Clear saved</button>
+      <span id="copy-status" class="share-status" aria-live="polite"></span>
     </div>
   </form>
 
@@ -272,6 +274,35 @@ $('calc-form').addEventListener('input', render)
 loadFromUrl()
 lastTempUnit = document.querySelector('input[name="temp-unit"]:checked').value
 render()
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'heat-pace',
+    urlKeys: ['pace', 'punit', 'temp', 'tunit', 'hum'],
+    read: () => ({
+      paceMm: $('pace-mm').value,
+      paceSs: $('pace-ss').value,
+      paceUnit: $('pace-unit').value,
+      temp: $('temp').value,
+      tempUnit: document.querySelector('input[name="temp-unit"]:checked').value,
+      humidity: $('humidity').value,
+    }),
+    apply: s => {
+      if (s.paceMm !== undefined && s.paceMm !== null) $('pace-mm').value = s.paceMm
+      if (s.paceSs !== undefined && s.paceSs !== null) $('pace-ss').value = s.paceSs
+      if (s.paceUnit === 'km' || s.paceUnit === 'mi') $('pace-unit').value = s.paceUnit
+      if (s.tempUnit === 'c' || s.tempUnit === 'f') {
+        const radio = document.querySelector(`input[name="temp-unit"][value="${s.tempUnit}"]`)
+        if (radio) radio.checked = true
+      }
+      if (s.temp !== undefined && s.temp !== null) $('temp').value = s.temp
+      if (s.humidity !== undefined && s.humidity !== null) $('humidity').value = s.humidity
+      lastTempUnit = document.querySelector('input[name="temp-unit"]:checked').value
+    },
+    onRender: render,
+  })
+})
 </script>
 
 <script type="application/ld+json">

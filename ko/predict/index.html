@@ -48,7 +48,9 @@ last_modified_at: 2026-11-25
       <tbody id="predict-body"></tbody>
     </table>
     <div class="share-row" id="share-row" hidden>
+      <button type="button" id="save-inputs" class="share-btn share-btn-primary">입력값 저장</button>
       <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
+      <button type="button" id="clear-inputs" class="share-btn" hidden>저장 초기화</button>
       <span id="copy-status" class="share-status" aria-live="polite"></span>
     </div>
     <details class="embed-box">
@@ -161,4 +163,28 @@ $('copy-link').addEventListener('click', async () => {
 $('calc-form').addEventListener('input', render)
 loadFromUrl()
 render()
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'predict',
+    urlKeys: ['dist', 'hh', 'mm', 'ss'],
+    read: () => ({
+      dist: document.querySelector('input[name="race-dist"]:checked').value,
+      hh: $('time-hh').value,
+      mm: $('time-mm').value,
+      ss: $('time-ss').value,
+    }),
+    apply: s => {
+      if (s.dist && DIST_KM[s.dist]) {
+        const radio = document.querySelector(`input[name="race-dist"][value="${s.dist}"]`)
+        if (radio) radio.checked = true
+      }
+      if (s.hh !== undefined && s.hh !== null) $('time-hh').value = s.hh
+      if (s.mm !== undefined && s.mm !== null) $('time-mm').value = s.mm
+      if (s.ss !== undefined && s.ss !== null) $('time-ss').value = s.ss
+    },
+    onRender: render,
+  })
+})
 </script>

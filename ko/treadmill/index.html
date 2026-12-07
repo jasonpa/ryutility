@@ -38,7 +38,9 @@ last_modified_at: 2026-11-25
   </section>
 
   <div class="share-row" id="share-row" hidden>
+    <button type="button" id="save-inputs" class="share-btn share-btn-primary">입력값 저장</button>
     <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
+    <button type="button" id="clear-inputs" class="share-btn" hidden>저장 초기화</button>
     <span id="copy-status" class="share-status" aria-live="polite"></span>
   </div>
 
@@ -126,4 +128,26 @@ $('copy-link').addEventListener('click', async () => {
 $('calc-form').addEventListener('input', render)
 loadFromUrl()
 render()
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'treadmill',
+    urlKeys: ['speed', 'unit', 'incline'],
+    read: () => ({
+      speed: $('speed').value,
+      unit: document.querySelector('input[name="speed-unit"]:checked').value,
+      incline: $('incline').value,
+    }),
+    apply: s => {
+      if (s.speed !== undefined && s.speed !== null) $('speed').value = s.speed
+      if (s.unit === 'kmh' || s.unit === 'mph') {
+        const radio = document.querySelector(`input[name="speed-unit"][value="${s.unit}"]`)
+        if (radio) radio.checked = true
+      }
+      if (s.incline !== undefined && s.incline !== null) $('incline').value = s.incline
+    },
+    onRender: render,
+  })
+})
 </script>

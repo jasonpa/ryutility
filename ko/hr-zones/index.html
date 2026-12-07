@@ -35,7 +35,9 @@ last_modified_at: 2026-11-25
       <tbody id="zones-body"></tbody>
     </table>
     <div class="share-row" id="share-row" hidden>
+      <button type="button" id="save-inputs" class="share-btn share-btn-primary">입력값 저장</button>
       <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
+      <button type="button" id="clear-inputs" class="share-btn" hidden>저장 초기화</button>
       <span id="copy-status" class="share-status" aria-live="polite"></span>
     </div>
     <p id="empty-msg" style="color:var(--text-secondary);font-size:13px">심박수 존을 보려면 최대 심박수 또는 나이를 입력하세요.</p>
@@ -125,4 +127,23 @@ $('copy-link').addEventListener('click', async () => {
 $('calc-form').addEventListener('input', render)
 loadFromUrl()
 render()
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.ryToolStore) return
+  window.ryToolStore.initToolSave({
+    toolId: 'hr-zones',
+    urlKeys: ['hrmax', 'age', 'hrrest'],
+    read: () => ({
+      hrMax: $('hr-max').value,
+      age: $('age').value,
+      hrRest: $('hr-rest').value,
+    }),
+    apply: s => {
+      if (s.hrMax !== undefined && s.hrMax !== null) $('hr-max').value = s.hrMax
+      if (s.age !== undefined && s.age !== null) $('age').value = s.age
+      if (s.hrRest !== undefined && s.hrRest !== null) $('hr-rest').value = s.hrRest
+    },
+    onRender: render,
+  })
+})
 </script>
