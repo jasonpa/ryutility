@@ -4,8 +4,8 @@ lang: ko
 title: 훈련 존 계산기 — VDOT 기반 5단계 러닝 페이스 & 심박수
 description: 최근 5K 또는 10K 대회 기록을 바탕으로 Jack Daniels VDOT 방식의 5단계 맞춤형 훈련 페이스, 트랙 랩타임, 심박수 존을 계산합니다.
 permalink: /ko/run/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-07
+last_modified_at: 2026-12-07
 ---
 <style>
   .tool-heading { max-width: 1200px; margin: 0 auto; padding: 20px 20px 0; }
@@ -232,15 +232,36 @@ last_modified_at: 2026-11-25
 </div>
 
 <hr class="section-divider">
+<p class="section-header">심박수 기준 <span style="font-weight:400;text-transform:none;letter-spacing:0">(선택)</span></p>
 
 <div class="field">
-  <label for="hr-max">최대 심박수 <span style="font-weight:400">(bpm)</span></label>
-  <input type="number" id="hr-max" min="100" max="250" value="185" placeholder="185">
+  <fieldset>
+    <legend>심박 계산 방식</legend>
+    <div class="radio-group">
+      <label><input type="radio" name="hr-method" value="karvonen" checked><span>카르보넨</span></label>
+      <label><input type="radio" name="hr-method" value="lthr"><span>역치 심박 (LTHR)</span></label>
+    </div>
+  </fieldset>
 </div>
 
-<div class="field">
-  <label for="hr-rest">안정시 심박수 <span style="font-weight:400">(bpm)</span></label>
-  <input type="number" id="hr-rest" min="30" max="120" value="50" placeholder="50">
+<div id="karvonen-fields">
+  <div class="field">
+    <label for="hr-max">최대 심박수 <span style="font-weight:400">(bpm)</span></label>
+    <input type="number" id="hr-max" min="100" max="250" value="185" placeholder="185">
+  </div>
+
+  <div class="field">
+    <label for="hr-rest">안정시 심박수 <span style="font-weight:400">(bpm)</span></label>
+    <input type="number" id="hr-rest" min="30" max="120" value="50" placeholder="50">
+  </div>
+</div>
+
+<div id="lthr-fields" hidden>
+  <div class="field">
+    <label for="hr-lthr">젖산 역치 심박수 — LTHR <span style="font-weight:400">(bpm)</span></label>
+    <input type="number" id="hr-lthr" min="100" max="220" value="170" placeholder="170">
+    <p style="font-size:11px;color:var(--text-secondary);margin-top:4px;line-height:1.45">Joe Friel 러닝 %LTHR 기준 (워치 역치심박 또는 30분 전력주 후반 20분 평균)</p>
+  </div>
 </div>
 
 <div class="field">
@@ -318,14 +339,14 @@ last_modified_at: 2026-11-25
     <li><strong>역치 (Threshold)</strong> — 역치 페이스의 1.00–1.04배 (약 1시간 레이스 강도)</li>
     <li><strong>VO2max</strong> — 역치 페이스의 0.90–0.95배 (3–5분 고강도 인터벌)</li>
   </ul>
-  <p>목표 대회 거리와 목표 기록을 함께 입력하면, 현재 체력 기준 페이스와 목표 기준 페이스의 차이(초/km)를 나란히 비교할 수 있습니다.</p>
+  <p>심박수 존은 <strong>카르보넨(최대·안정시 심박수, 예비심박수 50–100%)</strong> 방식과 <strong>Joe Friel 러닝 LTHR(젖산 역치 심박수 &lt;85%, 85–89%, 90–94%, 95–99%, 100–106%+)</strong> 방식 중 원하는 기준을 선택해 함께 확인할 수 있습니다. 목표 대회 거리와 목표 기록을 함께 입력하면, 현재 체력 기준 페이스와 목표 기준 페이스의 차이(초/km)를 나란히 비교할 수 있습니다.</p>
 </section>
 
 <div class="tool-wrap">
   {% include related-tools.html %}
 </div>
 
-<script src="{{ '/assets/js/calc.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 const KO_ZONE_LABELS = {
   jog: '조깅 / 이지 (Easy)',
@@ -351,16 +372,25 @@ function readRaceInput(distRadioName, mmId, ssId, hhId, warningId) {
   return { refPaceSec, vdot }
 }
 
+function updateHrMethodVisibility(method) {
+  document.getElementById('karvonen-fields').hidden = method === 'lthr'
+  document.getElementById('lthr-fields').hidden = method !== 'lthr'
+}
+
 function readInputs() {
+  const hrMethod = document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
   const hrMax  = parseInt(document.getElementById('hr-max').value, 10)
   const hrRest = parseInt(document.getElementById('hr-rest').value, 10)
+  const hrLthr = parseInt(document.getElementById('hr-lthr').value, 10)
   const lapDist  = parseInt(document.querySelector('input[name="lap-dist"]:checked').value, 10)
   const dispUnit = document.querySelector('input[name="disp-unit"]:checked').value
   return {
     current: readRaceInput('cur-dist', 'cur-mm', 'cur-ss', 'cur-hh', 'cur-warning'),
     target:  readRaceInput('tgt-dist', 'tgt-mm', 'tgt-ss', 'tgt-hh', 'tgt-warning'),
+    hrMethod,
     hrMax:  isNaN(hrMax)  ? null : hrMax,
     hrRest: isNaN(hrRest) ? null : hrRest,
+    hrLthr: isNaN(hrLthr) ? null : hrLthr,
     lapDist,
     dispUnit,
   }
@@ -402,7 +432,7 @@ function renderZoneCards(currentZones, targetZones, lapDist, dispUnit, hasHr) {
     const curLabel = hasTarget ? `<span class="compare-label">현재</span>` : ''
     const paceKmHtml = `${z.paceKm.lo} – ${z.paceKm.hi} <span>/km</span>`
     const paceMiHtml = `${z.paceMi.lo} – ${z.paceMi.hi} <span>/mi</span>`
-    const hrLine    = hasHr ? `<span>${z.hr.low}–${z.hr.high} bpm</span>` : ''
+    const hrLine    = hasHr ? `<span>${formatHrRange(z.hr)}</span>` : ''
     const lapLine   = `<span>${lapDist}m&nbsp;${z.lap.fast.display}–${z.lap.slow.display} (${z.lap.fast.totalSec}초–${z.lap.slow.totalSec}초)</span>`
     const speedLine = `<span>${z.speedKmh.lo}–${z.speedKmh.hi} km/h</span>`
 
@@ -410,7 +440,7 @@ function renderZoneCards(currentZones, targetZones, lapDist, dispUnit, hasHr) {
       <article class="zone-card" data-zone="${z.key}">
         <div class="zone-header">
           <h2>${KO_ZONE_LABELS[z.key] || z.label}</h2>
-          <span class="hr-pct">${z.hrPct[0]}–${z.hrPct[1]}%</span>
+          <span class="hr-pct">${formatHrPct(z.hrPct, z.hrMethod)}</span>
         </div>
         ${showKm ? `<div class="pace-km">${curLabel}${paceKmHtml}</div>` : ''}
         ${showMi && !showKm ? `<div class="pace-mi">${curLabel}${paceMiHtml}</div>` : ''}
@@ -443,6 +473,7 @@ function renderVdotBanner(current, target) {
 
 function render() {
   const input = readInputs()
+  updateHrMethodVisibility(input.hrMethod)
   const container = document.getElementById('zone-cards')
 
   if (!input.current) {
@@ -461,16 +492,22 @@ function render() {
     return
   }
 
-  const hasHr = input.hrMax !== null && input.hrRest !== null && input.hrMax > input.hrRest
+  const hasHr = input.hrMethod === 'lthr'
+    ? (input.hrLthr !== null && input.hrLthr >= 100 && input.hrLthr <= 230)
+    : (input.hrMax !== null && input.hrRest !== null && input.hrMax > input.hrRest)
   const currentZones = calcZones({
     refPaceSec: input.current.refPaceSec,
     refType: 'threshold',
-    hrMax: input.hrMax, hrRest: input.hrRest, lapDist: input.lapDist,
+    hrMethod: input.hrMethod,
+    hrMax: input.hrMax, hrRest: input.hrRest, hrLthr: input.hrLthr,
+    lapDist: input.lapDist,
   })
   const targetZones = input.target ? calcZones({
     refPaceSec: input.target.refPaceSec,
     refType: 'threshold',
-    hrMax: input.hrMax, hrRest: input.hrRest, lapDist: input.lapDist,
+    hrMethod: input.hrMethod,
+    hrMax: input.hrMax, hrRest: input.hrRest, hrLthr: input.hrLthr,
+    lapDist: input.lapDist,
   }) : null
 
   renderVdotBanner(input.current, input.target)
@@ -510,6 +547,15 @@ function loadFromUrl() {
   if (params.has('tmm')) document.getElementById('tgt-mm').value = params.get('tmm')
   if (params.has('tss')) document.getElementById('tgt-ss').value = params.get('tss')
 
+  const hrmode = params.get('hrmode')
+  if (hrmode === 'lthr' || (!hrmode && params.has('lthr'))) {
+    const r = document.querySelector('input[name="hr-method"][value="lthr"]')
+    if (r) r.checked = true
+  } else if (hrmode === 'karvonen') {
+    const r = document.querySelector('input[name="hr-method"][value="karvonen"]')
+    if (r) r.checked = true
+  }
+  if (params.has('lthr')) document.getElementById('hr-lthr').value = params.get('lthr')
   if (params.has('hrmax')) document.getElementById('hr-max').value = params.get('hrmax')
   if (params.has('hrrest')) document.getElementById('hr-rest').value = params.get('hrrest')
 
@@ -526,15 +572,21 @@ function loadFromUrl() {
 }
 
 document.getElementById('copy-link').addEventListener('click', async () => {
+  const hrMethod = document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
   const params = new URLSearchParams({
     cdist: document.querySelector('input[name="cur-dist"]:checked').value,
     cmm: document.getElementById('cur-mm').value,
     css: document.getElementById('cur-ss').value,
-    hrmax: document.getElementById('hr-max').value,
-    hrrest: document.getElementById('hr-rest').value,
     lap: document.querySelector('input[name="lap-dist"]:checked').value,
     unit: document.querySelector('input[name="disp-unit"]:checked').value,
   })
+  if (hrMethod === 'lthr') {
+    params.set('hrmode', 'lthr')
+    if (document.getElementById('hr-lthr').value !== '') params.set('lthr', document.getElementById('hr-lthr').value)
+  } else {
+    params.set('hrmax', document.getElementById('hr-max').value)
+    params.set('hrrest', document.getElementById('hr-rest').value)
+  }
   const chh = document.getElementById('cur-hh').value
   if (chh !== '') params.set('chh', chh)
   const tmm = document.getElementById('tgt-mm').value
@@ -558,6 +610,7 @@ document.getElementById('copy-link').addEventListener('click', async () => {
 })
 
 document.getElementById('calc-form').addEventListener('input', render)
+document.getElementById('calc-form').addEventListener('change', render)
 loadFromUrl()
 render()
 

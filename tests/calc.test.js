@@ -169,5 +169,29 @@ test('assessVdotGap classifies maintain / realistic / ambitious / stretch', () =
   assert.strictEqual(assessVdotGap(40, 42.3).delta, 2.3)
 })
 
+test('calcZones with hrMethod="lthr" uses Joe Friel %LTHR bands and preserves paces', () => {
+  const zones = calcZones({
+    refPaceSec: 270, refType: 'threshold',
+    hrMethod: 'lthr', hrLthr: 170, lapDist: 400,
+  })
+  const byKey = Object.fromEntries(zones.map(z => [z.key, z]))
+  assert.strictEqual(byKey.jog.hrMethod, 'lthr')
+  assert.deepStrictEqual(byKey.jog.hr, { low: null, high: 145, openHigh: false })
+  assert.deepStrictEqual(byKey.jog.hrPct, [null, 85])
+  assert.deepStrictEqual(byKey.zone2.hr, { low: 145, high: 151, openHigh: false })
+  assert.deepStrictEqual(byKey.threshold.hr, { low: 162, high: 168, openHigh: false })
+  assert.strictEqual(byKey.threshold.paceKm.lo, '4:30')
+  assert.deepStrictEqual(byKey.vo2max.hr, { low: 170, high: 180, openHigh: true })
+})
+
+test('calcZones with hrMethod="lthr" and missing hrLthr returns null HR bounds safely', () => {
+  const zones = calcZones({
+    refPaceSec: 270, refType: 'threshold',
+    hrMethod: 'lthr', hrLthr: null, lapDist: 400,
+  })
+  assert.deepStrictEqual(zones[1].hr, { low: null, high: null, openHigh: false })
+  assert.strictEqual(zones[3].paceKm.lo, '4:30')
+})
+
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed > 0) process.exit(1)

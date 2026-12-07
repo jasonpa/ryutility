@@ -72,8 +72,10 @@ test('saveProfile saves sanitized profile and loadSavedProfile reads it back', (
     hh: 0,
     mm: 45,
     ss: 30,
+    hrMethod: 'karvonen',
     hrMax: 190,
     hrRest: 52,
+    hrLthr: '',
     unit: 'mi',
     targetDist: 'hm',
     targetHh: 1,
@@ -81,6 +83,17 @@ test('saveProfile saves sanitized profile and loadSavedProfile reads it back', (
     targetSs: 0,
     targetDate: '2026-10-18',
   })
+})
+
+test('saveProfile persists LTHR hrMethod and hrLthr and sanitizes unknown hrMethod', () => {
+  const storage = createMockStorage()
+  assert.strictEqual(saveProfile({ dist: '5k', mm: 22, hrMethod: 'lthr', hrLthr: 172 }, storage), true)
+  const loaded = loadSavedProfile(storage)
+  assert.strictEqual(loaded.hrMethod, 'lthr')
+  assert.strictEqual(loaded.hrLthr, 172)
+
+  saveProfile({ dist: '5k', mm: 22, hrMethod: 'unknown' }, storage)
+  assert.strictEqual(loadSavedProfile(storage).hrMethod, 'karvonen')
 })
 
 test('saveProfile applies defaults for omitted fields and rejects invalid input', () => {
@@ -92,6 +105,8 @@ test('saveProfile applies defaults for omitted fields and rejects invalid input'
   assert.strictEqual(loaded.dist, '5k')
   assert.strictEqual(loaded.unit, 'km')
   assert.strictEqual(loaded.hh, '')
+  assert.strictEqual(loaded.hrMethod, 'karvonen')
+  assert.strictEqual(loaded.hrLthr, '')
   assert.strictEqual(loaded.targetDate, '')
 })
 

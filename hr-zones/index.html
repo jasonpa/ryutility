@@ -1,30 +1,50 @@
 ---
 layout: default
-title: Heart Rate Zone Calculator — Karvonen Method
-description: Free heart rate zone calculator. Get your five training zones in bpm using the Karvonen (heart rate reserve) method, from max/resting HR or age.
+title: Heart Rate Zone Calculator — Karvonen & LTHR
+description: Free heart rate zone calculator. Get your five training zones in bpm using the Karvonen (heart rate reserve) method or Joe Friel's lactate threshold heart rate (LTHR) method.
 permalink: /hr-zones/
-updated: 2026-10-28
-last_modified_at: 2026-10-28
+updated: 2026-12-07
+last_modified_at: 2026-12-07
 ---
 <div class="tool-wrap">
   <div class="tool-heading">
     <h1>Heart Rate Zone Calculator</h1>
-    <p>Five training zones in bpm, using the Karvonen (heart-rate-reserve) method.</p>
+    <p>Five training zones in bpm, using Karvonen (heart rate reserve) or Joe Friel's LTHR method.</p>
     {% include page-updated.html %}
   </div>
 
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
-      <label for="hr-max">Max heart rate (bpm)</label>
-      <input type="number" id="hr-max" min="120" max="230" value="185" placeholder="185">
-      <div class="quick-buttons" style="align-items:center">
-        <span style="font-size:12px;color:var(--text-secondary)">or estimate from age:</span>
-        <input type="number" id="age" min="10" max="99" placeholder="40" style="width:60px" aria-label="Age">
+      <fieldset>
+        <legend>Calculation method</legend>
+        <div class="radio-group">
+          <label><input type="radio" name="hr-method" value="karvonen" checked><span>Karvonen (Max / Rest)</span></label>
+          <label><input type="radio" name="hr-method" value="lthr"><span>LTHR (Lactate Threshold)</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div id="karvonen-fields">
+      <div class="field">
+        <label for="hr-max">Max heart rate (bpm)</label>
+        <input type="number" id="hr-max" min="120" max="230" value="185" placeholder="185">
+        <div class="quick-buttons" style="align-items:center">
+          <span style="font-size:12px;color:var(--text-secondary)">or estimate from age:</span>
+          <input type="number" id="age" min="10" max="99" placeholder="40" style="width:60px" aria-label="Age">
+        </div>
+      </div>
+      <div class="field">
+        <label for="hr-rest">Resting heart rate (bpm, optional)</label>
+        <input type="number" id="hr-rest" min="30" max="110" value="50" placeholder="60">
       </div>
     </div>
-    <div class="field">
-      <label for="hr-rest">Resting heart rate (bpm, optional)</label>
-      <input type="number" id="hr-rest" min="30" max="110" value="50" placeholder="60">
+
+    <div id="lthr-fields" hidden>
+      <div class="field">
+        <label for="hr-lthr">Lactate threshold heart rate — LTHR (bpm)</label>
+        <input type="number" id="hr-lthr" min="100" max="220" value="170" placeholder="170">
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:6px">Use your watch's detected LTHR, or average HR from the last 20 minutes of a 30-minute all-out solo run (Joe Friel field test).</p>
+      </div>
     </div>
   </form>
 
@@ -44,53 +64,73 @@ last_modified_at: 2026-10-28
 
   <section class="tool-content">
     <h2>How heart rate zones are calculated</h2>
-    <p>This calculator uses the Karvonen method, which bases zones on your heart rate <em>reserve</em> — the gap between resting and maximum heart rate — rather than a simple percentage of max. The formula is: <em>target HR = resting HR + (max HR − resting HR) × intensity%</em>. Because it accounts for your resting heart rate, it personalizes zones better than %max alone: two runners with the same max HR but different fitness levels get different (and more accurate) zones.</p>
-    <p>If you leave resting HR blank, the calculator falls back to a straight percentage of max HR — less precise but still useful. If you don't know your max HR, enter your age and the calculator estimates it with the Tanaka formula (208 − 0.7 × age), which research shows is more accurate than the traditional "220 minus age".</p>
+    <p>This calculator supports two established methods: <strong>Karvonen (heart rate reserve)</strong> and <strong>Joe Friel's LTHR (lactate threshold heart rate)</strong>.</p>
+    <p><strong>Karvonen</strong> bases zones on your heart rate <em>reserve</em> — the gap between resting and maximum heart rate — rather than a simple percentage of max: <em>target HR = resting HR + (max HR − resting HR) × intensity%</em>. If you leave resting HR blank, it falls back to a straight percentage of max HR. If you don't know your max HR, enter your age and the calculator estimates it with the Tanaka formula (208 − 0.7 × age).</p>
+    <p><strong>LTHR (Joe Friel)</strong> anchors all five zones to your lactate threshold heart rate — the highest effort you can sustain for roughly 45–60 minutes — instead of an estimated maximum heart rate. Because LTHR can be measured directly with a 30-minute field test or detected by modern GPS watches, it avoids the ±10 bpm error of age-based max HR formulas.</p>
 
     <h2>Formula and sources</h2>
     <ul>
-      <li><strong>Karvonen</strong> (Karvonen, Kentala, and Mustala, 1957): target HR = resting HR + (max HR − resting HR) × intensity. Leave resting heart rate blank and the same formula reduces to a percentage of max, because there is no reserve to apply.</li>
+      <li><strong>Karvonen</strong> (Karvonen, Kentala, and Mustala, 1957): target HR = resting HR + (max HR − resting HR) × intensity. Intensities: easy 50–60%, Zone 2 60–70%, tempo 75–85%, threshold 83–90%, VO2max 90–100% of heart-rate reserve. Leave resting HR blank and it reduces to % of max HR.</li>
       <li><strong>Tanaka, Monahan, and Seals</strong>, "Age-predicted maximal heart rate revisited," <em>Journal of the American College of Cardiology</em> 37 (2001): max HR = 208 − 0.7 × age, rounded to the nearest beat. Age 40 is 180. "220 − age" is not used.</li>
-      <li><strong>Intensities on this page</strong> — easy 50–60%, Zone 2 60–70%, tempo 75–85%, threshold 83–90%, VO2max 90–100% of heart-rate reserve. Those cut points match the training-zone language on the <a href="{{ '/run/' | relative_url }}">Training Zone Calculator</a>. They are not a universal five-zone standard, and a watch that slices max heart rate into equal fifths will disagree.</li>
+      <li><strong>Joe Friel Running LTHR</strong> (<em>The Triathlete's Training Bible</em> / TrainingPeaks): target HR = LTHR × intensity, rounded to the nearest beat. Intensities mapped to our five zones: easy &lt;85%, Zone 2 85–89%, tempo 90–94%, threshold 95–99%, and VO2max 100–106%+ (combining Friel's Zones 5a/5b/5c).</li>
+      <li>Both methods match the five-zone structure on the <a href="{{ '/run/' | relative_url }}">Training Zone Calculator</a>.</li>
     </ul>
 
-    <h2>A worked example</h2>
-    <p>Age 40 and a resting heart rate of 60 bpm. Tanaka gives a max of 180. Heart-rate reserve is 120. The zones this page returns:</p>
+    <h2>Worked examples</h2>
+    <p><strong>Karvonen:</strong> Age 40 and resting heart rate 60 bpm. Tanaka gives a max of 180 and reserve of 120:</p>
     <ul>
-      <li>Easy — 120–132 bpm</li>
-      <li>Zone 2 — 132–144 bpm</li>
-      <li>Tempo — 150–162 bpm</li>
-      <li>Threshold — 160–168 bpm</li>
-      <li>VO2max — 168–180 bpm</li>
+      <li>Easy (50–60%) — 120–132 bpm</li>
+      <li>Zone 2 (60–70%) — 132–144 bpm</li>
+      <li>Tempo (75–85%) — 150–162 bpm</li>
+      <li>Threshold (83–90%) — 160–168 bpm</li>
+      <li>VO2max (90–100%) — 168–180 bpm</li>
     </ul>
-    <p>Tempo and threshold overlap because the intensity bands overlap (75–85% and 83–90%). That is the table, not a rounding error. The guide on <a href="{{ '/guides/estimate-max-heart-rate/' | relative_url }}">estimating max heart rate</a> explains why an age formula is only a starting point, and the guide on <a href="{{ '/guides/heart-rate-zones-karvonen-vs-max-hr/' | relative_url }}">Karvonen versus percent of max</a> shows what changes when resting heart rate is left out.</p>
+    <p><strong>LTHR (Joe Friel):</strong> Lactate threshold heart rate of 170 bpm:</p>
+    <ul>
+      <li>Easy (&lt;85% LTHR) — &lt;145 bpm</li>
+      <li>Zone 2 (85–89% LTHR) — 145–151 bpm</li>
+      <li>Tempo (90–94% LTHR) — 153–160 bpm</li>
+      <li>Threshold (95–99% LTHR) — 162–168 bpm</li>
+      <li>VO2max (100–106%+ LTHR) — 170–180+ bpm</li>
+    </ul>
+    <p>In Karvonen mode, tempo and threshold overlap because the intensity bands overlap (75–85% and 83–90%). The guide on <a href="{{ '/guides/estimate-max-heart-rate/' | relative_url }}">estimating max heart rate</a> explains why an age formula is only a starting point, and <a href="{{ '/guides/heart-rate-zones-karvonen-vs-max-hr/' | relative_url }}">Karvonen versus percent of max</a> shows what changes when resting heart rate is left out.</p>
 
     <h2>Limitations</h2>
     <ul>
       <li>An age-based max is a population average. Individual max heart rates at the same age commonly differ by enough to move a zone boundary.</li>
       <li>Resting heart rate moves with sleep, caffeine, and illness. One morning reading is usable; a several-day average is stabler.</li>
-      <li>Wrist optical sensors lag during hard efforts and often miss a true peak. A chest strap at the end of a race is a better max than the formula.</li>
-      <li>These zones are not a medical clearance to do a max-heart-rate test.</li>
+      <li>LTHR is sport-specific (running LTHR is usually higher than cycling LTHR) and shifts as fitness improves, so retest every few months.</li>
+      <li>Wrist optical sensors lag during hard efforts and often miss a true peak. A chest strap during a race or field test is more reliable.</li>
+      <li>These zones are not a medical clearance to do a maximal or threshold field test.</li>
     </ul>
 
     <h2>What each zone is for</h2>
     <ul>
-      <li><strong>Jog / Easy (50–60%)</strong> — recovery runs and warm-ups. Builds the aerobic base with minimal stress.</li>
-      <li><strong>Zone 2 (60–70%)</strong> — the foundation of endurance training. Most weekly volume belongs here; you should be able to hold a conversation.</li>
-      <li><strong>Tempo (75–85%)</strong> — "comfortably hard" sustained efforts that improve your lactate clearance.</li>
-      <li><strong>Threshold (83–90%)</strong> — roughly one-hour race effort; cruise intervals and threshold runs live here.</li>
-      <li><strong>VO2max (90–100%)</strong> — short hard intervals (3–5 minutes) that raise your aerobic ceiling.</li>
+      <li><strong>Jog / Easy</strong> — recovery runs and warm-ups. Builds the aerobic base with minimal stress.</li>
+      <li><strong>Zone 2</strong> — the foundation of endurance training. Most weekly volume belongs here; you should be able to hold a conversation.</li>
+      <li><strong>Tempo</strong> — "comfortably hard" sustained efforts that improve aerobic efficiency and fatigue resistance.</li>
+      <li><strong>Threshold</strong> — roughly one-hour race effort; cruise intervals and threshold runs live here.</li>
+      <li><strong>VO2max</strong> — short hard intervals (3–5 minutes) above threshold that raise your aerobic ceiling.</li>
     </ul>
 
     <h2>Common mistakes</h2>
     <ul>
-      <li><strong>Using "220 minus age" for max HR.</strong> This decades-old shortcut has a wide error margin. The Tanaka formula this calculator uses (208 − 0.7 × age) fits modern research better, and a real field test beats either estimate.</li>
-      <li><strong>Skipping resting HR.</strong> Without it, zones fall back to a flat percentage of max, which ignores your actual fitness. Two runners with the same max HR but very different aerobic bases end up with meaningfully different real zones.</li>
+      <li><strong>Using "220 minus age" for max HR.</strong> This decades-old shortcut has a wide error margin. Use Tanaka (208 − 0.7 × age) as a fallback, or switch to LTHR if you have a real threshold reading.</li>
+      <li><strong>Skipping resting HR in Karvonen mode.</strong> Without it, zones fall back to a flat percentage of max, which ignores your actual fitness.</li>
+      <li><strong>Using cycling LTHR for running.</strong> Running recruits more muscle mass and typically produces an LTHR 5–10 bpm higher than cycling.</li>
       <li><strong>Chasing a pace instead of the zone.</strong> On a hot day or hilly route, hitting your usual easy pace can push heart rate into tempo territory. See our guide on <a href="{{ '/guides/vdot-vs-heart-rate-zones/' | relative_url }}">pace vs. heart rate</a> for when to let go of the pace target.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
+      <details>
+        <summary>Should I use Karvonen or LTHR?</summary>
+        <p>Use <strong>LTHR</strong> if you know your lactate threshold heart rate from a 30-minute time trial, a recent 10K–15K race, or a GPS watch with chest-strap LTHR detection — it directly reflects your endurance physiology without guessing max HR. Use <strong>Karvonen</strong> if you only know your max and resting heart rates (or your age).</p>
+      </details>
+      <details>
+        <summary>How do I find my lactate threshold heart rate (LTHR)?</summary>
+        <p>Joe Friel's standard field test: warm up thoroughly, then run a solo 30-minute time trial at the hardest pace you can sustain evenly. Hit lap after 10 minutes — your average heart rate over the final 20 minutes is a reliable estimate of your LTHR. Many GPS watches also auto-detect LTHR during hard runs.</p>
+      </details>
       <details>
         <summary>How do I find my real max heart rate?</summary>
         <p>Age formulas are estimates with a standard deviation of about ±10 bpm. For a real number, look at the highest value your HR monitor has recorded at the end of a hard race or all-out hill repeats. A field test: after a thorough warm-up, run 3 × 2 minutes uphill at maximal effort — the peak reading is close to your true max.</p>
@@ -104,12 +144,8 @@ last_modified_at: 2026-10-28
         <p>Zone 2 builds mitochondrial density and fat-burning capacity with low injury risk, so you can accumulate a lot of it. Most successful endurance programs put roughly 80% of training time at or below Zone 2 intensity.</p>
       </details>
       <details>
-        <summary>Karvonen vs. percentage of max — which should I use?</summary>
-        <p>Karvonen (enter both max and resting HR) is more personalized because it accounts for fitness via resting heart rate. Use %max only if you don't know your resting HR. The zones from the two methods can differ by 5–15 bpm at the low end.</p>
-      </details>
-      <details>
         <summary>My watch shows different zones. Which is right?</summary>
-        <p>Watch vendors use different zone models (some use 5 zones of %max, some use lactate-threshold anchored zones). None is "wrong" — what matters is using one model consistently. This calculator's zones map to common running training language (easy/tempo/threshold/VO2max).</p>
+        <p>Watch vendors use different zone models (some use 5 zones of %max, some use %HRR, some use %LTHR). None is "wrong" — what matters is using one model consistently. This calculator supports both Karvonen (%HRR) and Joe Friel (%LTHR) mapped to common running training language.</p>
       </details>
     </div>
   </section>
@@ -118,27 +154,59 @@ last_modified_at: 2026-10-28
   {% include related-guides.html %}
 </div>
 
-<script src="{{ '/assets/js/calc.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 const $ = id => document.getElementById(id)
 const ZONE_COLORS = { jog: '#22c55e', zone2: '#06b6d4', tempo: '#f59e0b', threshold: '#ef4444', vo2max: '#8b5cf6' }
 
+function getHrMethod() {
+  return document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
+}
+
+function updateMethodVisibility(method) {
+  $('karvonen-fields').hidden = method === 'lthr'
+  $('lthr-fields').hidden = method !== 'lthr'
+}
+
 function render() {
-  const explicitMax = parseInt($('hr-max').value, 10)
-  const age = parseInt($('age').value, 10)
-  const hrMax = !isNaN(explicitMax) ? explicitMax : (!isNaN(age) ? estimateMaxHr(age) : null)
-  const rest = parseInt($('hr-rest').value, 10)
-  const hrRest = isNaN(rest) ? 0 : rest
+  const method = getHrMethod()
+  updateMethodVisibility(method)
   const table = $('zones-table')
   const empty = $('empty-msg')
 
-  if (!hrMax || hrMax <= hrRest) { table.hidden = true; $('share-row').hidden = true; empty.hidden = false; return }
+  let zones = null
+  if (method === 'lthr') {
+    const lthr = parseInt($('hr-lthr').value, 10)
+    if (!isNaN(lthr) && lthr >= 100 && lthr <= 230) {
+      zones = hrZonesFromLthr(lthr)
+    } else {
+      empty.textContent = 'Enter your lactate threshold heart rate (100–230 bpm) to see your zones.'
+    }
+  } else {
+    const explicitMax = parseInt($('hr-max').value, 10)
+    const age = parseInt($('age').value, 10)
+    const hrMax = !isNaN(explicitMax) ? explicitMax : (!isNaN(age) ? estimateMaxHr(age) : null)
+    const rest = parseInt($('hr-rest').value, 10)
+    const hrRest = isNaN(rest) ? 0 : rest
+    if (hrMax && hrMax > hrRest) {
+      zones = hrZones(hrMax, hrRest)
+    } else {
+      empty.textContent = 'Enter your max heart rate (or age) to see your zones.'
+    }
+  }
 
-  $('zones-body').innerHTML = hrZones(hrMax, hrRest).map(z => `
+  if (!zones || !zones.length) {
+    table.hidden = true
+    $('share-row').hidden = true
+    empty.hidden = false
+    return
+  }
+
+  $('zones-body').innerHTML = zones.map(z => `
     <tr>
       <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${ZONE_COLORS[z.key]};margin-right:6px"></span>${z.label}</td>
-      <td>${z.pct[0]}–${z.pct[1]}%</td>
-      <td><strong>${z.low}–${z.high} bpm</strong></td>
+      <td>${formatHrPct(z.pct, method)}</td>
+      <td><strong>${formatHrRange(z)}</strong></td>
     </tr>`).join('')
   table.hidden = false
   $('share-row').hidden = false
@@ -147,6 +215,15 @@ function render() {
 
 function loadFromUrl() {
   const params = new URLSearchParams(window.location.search)
+  const hrmode = params.get('hrmode')
+  if (hrmode === 'lthr' || (!hrmode && params.has('lthr'))) {
+    const r = document.querySelector('input[name="hr-method"][value="lthr"]')
+    if (r) r.checked = true
+  } else if (hrmode === 'karvonen') {
+    const r = document.querySelector('input[name="hr-method"][value="karvonen"]')
+    if (r) r.checked = true
+  }
+  if (params.has('lthr')) $('hr-lthr').value = params.get('lthr')
   if (params.has('hrmax')) {
     $('hr-max').value = params.get('hrmax')
   } else if (params.has('age')) {
@@ -157,10 +234,16 @@ function loadFromUrl() {
 }
 
 $('copy-link').addEventListener('click', async () => {
+  const method = getHrMethod()
   const params = new URLSearchParams()
-  if ($('hr-max').value !== '') params.set('hrmax', $('hr-max').value)
-  else if ($('age').value !== '') params.set('age', $('age').value)
-  if ($('hr-rest').value !== '') params.set('hrrest', $('hr-rest').value)
+  if (method === 'lthr') {
+    params.set('hrmode', 'lthr')
+    if ($('hr-lthr').value !== '') params.set('lthr', $('hr-lthr').value)
+  } else {
+    if ($('hr-max').value !== '') params.set('hrmax', $('hr-max').value)
+    else if ($('age').value !== '') params.set('age', $('age').value)
+    if ($('hr-rest').value !== '') params.set('hrrest', $('hr-rest').value)
+  }
   const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`
   try {
     await navigator.clipboard.writeText(url)
@@ -172,6 +255,7 @@ $('copy-link').addEventListener('click', async () => {
 })
 
 $('calc-form').addEventListener('input', render)
+$('calc-form').addEventListener('change', render)
 loadFromUrl()
 render()
 
@@ -200,11 +284,12 @@ document.addEventListener('DOMContentLoaded', () => {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type": "Question", "name": "Should I use Karvonen or LTHR?", "acceptedAnswer": {"@type": "Answer", "text": "Use LTHR if you know your lactate threshold heart rate from a 30-minute time trial, a recent 10K–15K race, or a GPS watch with chest-strap LTHR detection. Use Karvonen if you only know your max and resting heart rates (or your age)."}},
+    {"@type": "Question", "name": "How do I find my lactate threshold heart rate (LTHR)?", "acceptedAnswer": {"@type": "Answer", "text": "Joe Friel's standard field test: warm up thoroughly, then run a solo 30-minute time trial at the hardest pace you can sustain evenly. Your average heart rate over the final 20 minutes is a reliable estimate of your LTHR."}},
     {"@type": "Question", "name": "How do I find my real max heart rate?", "acceptedAnswer": {"@type": "Answer", "text": "Age formulas are estimates (±10 bpm). Check the highest value your HR monitor recorded at the end of a hard race, or do a field test: after warming up, run 3 × 2 minutes uphill all-out and note the peak reading."}},
     {"@type": "Question", "name": "How do I measure resting heart rate?", "acceptedAnswer": {"@type": "Answer", "text": "Measure first thing in the morning before getting up, over several days, and average the readings. Watches with sleep tracking report it automatically."}},
     {"@type": "Question", "name": "Why is Zone 2 training so popular?", "acceptedAnswer": {"@type": "Answer", "text": "Zone 2 builds mitochondrial density and fat-burning capacity with low injury risk. Most endurance programs put about 80% of training time at or below Zone 2."}},
-    {"@type": "Question", "name": "Karvonen vs. percentage of max — which should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Karvonen is more personalized because it accounts for resting heart rate. Use percent-of-max only if you don't know your resting HR."}},
-    {"@type": "Question", "name": "My watch shows different zones. Which is right?", "acceptedAnswer": {"@type": "Answer", "text": "Vendors use different zone models. None is wrong — consistency matters. This calculator's zones map to common running training language."}}
+    {"@type": "Question", "name": "My watch shows different zones. Which is right?", "acceptedAnswer": {"@type": "Answer", "text": "Vendors use different zone models (percent of max, HRR, or LTHR). None is wrong — consistency matters. This calculator supports both Karvonen (HRR) and Joe Friel (LTHR)."}}
   ]
 }
 </script>
@@ -215,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
   "@type": "SoftwareApplication",
   "name": "Heart Rate Zone Calculator",
   "url": "https://ryutility.com/hr-zones/",
-  "description": "Calculate your five heart rate training zones with the Karvonen method, from your max and resting heart rate or your age.",
+  "description": "Calculate your five heart rate training zones with the Karvonen method or Joe Friel's lactate threshold heart rate (LTHR) method.",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Any",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}

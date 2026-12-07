@@ -63,6 +63,16 @@ const HR_PCTS = {
   vo2max:    [0.90, 1.00],
 }
 
+// Joe Friel running LTHR zones (The Triathlete's Training Bible / TrainingPeaks)
+// Zone 1 (<85%), Zone 2 (85–89%), Zone 3 (90–94%), Zone 4 (95–99%), Zone 5 (100–106%+)
+const LTHR_PCTS = {
+  jog:       [null, 0.85],
+  zone2:     [0.85, 0.89],
+  tempo:     [0.90, 0.94],
+  threshold: [0.95, 0.99],
+  vo2max:    [1.00, 1.06],
+}
+
 const ZONE_LABELS = {
   jog: 'Jog / Easy', zone2: 'Zone 2', tempo: 'Tempo',
   threshold: 'Threshold', vo2max: 'VO2max',
@@ -74,6 +84,13 @@ function calcKarvonen(hrMax, hrRest, pctLow, pctHigh) {
   return {
     low:  Math.round(hrRest + hrr * pctLow),
     high: Math.round(hrRest + hrr * pctHigh),
+  }
+}
+
+function calcLthrRange(lthr, pctLow, pctHigh) {
+  return {
+    low:  pctLow === null ? null : Math.round(lthr * pctLow),
+    high: pctHigh === null ? null : Math.round(lthr * pctHigh),
   }
 }
 
@@ -142,14 +159,25 @@ function formatDelta(currentZone, targetZone) {
   return abs < 60 ? `${arrow} ${abs}s ${word}` : `${arrow} ${secToPace(abs)} ${word}`
 }
 
-function calcZones({ refPaceSec, refType, hrMax, hrRest, lapDist }) {
+function calcZones({ refPaceSec, refType, hrMax, hrRest, hrLthr, hrMethod = 'karvonen', lapDist }) {
   const mults = MULTIPLIERS[refType]
+  const useLthr = hrMethod === 'lthr'
   return ['jog', 'zone2', 'tempo', 'threshold', 'vo2max'].map(key => {
     const [loMult, hiMult] = mults[key]
     // loMult is smaller → faster pace (fewer sec/km)
     const paceFastSec = refPaceSec * loMult
     const paceSlowSec = refPaceSec * hiMult
-    const hr = calcKarvonen(hrMax, hrRest, HR_PCTS[key][0], HR_PCTS[key][1])
+    let hr, hrPct
+    if (useLthr) {
+      const [lo, hi] = LTHR_PCTS[key]
+      const validLthr = Number.isFinite(hrLthr) && hrLthr > 0
+      const range = validLthr ? calcLthrRange(hrLthr, lo, hi) : { low: null, high: null }
+      hr = { ...range, openHigh: validLthr && key === 'vo2max' }
+      hrPct = [lo === null ? null : Math.round(lo * 100), hi === null ? null : Math.round(hi * 100)]
+    } else {
+      hr = calcKarvonen(hrMax, hrRest, HR_PCTS[key][0], HR_PCTS[key][1])
+      hrPct = [Math.round(HR_PCTS[key][0] * 100), Math.round(HR_PCTS[key][1] * 100)]
+    }
     return {
       key,
       label: ZONE_LABELS[key],
@@ -157,7 +185,8 @@ function calcZones({ refPaceSec, refType, hrMax, hrRest, lapDist }) {
       paceKmSec: { lo: paceFastSec, hi: paceSlowSec },
       paceMi: { lo: secToPace(kmToMile(paceFastSec)), hi: secToPace(kmToMile(paceSlowSec)) },
       hr,
-      hrPct: [Math.round(HR_PCTS[key][0] * 100), Math.round(HR_PCTS[key][1] * 100)],
+      hrPct,
+      hrMethod: useLthr ? 'lthr' : 'karvonen',
       lap: {
         fast: lapSplit(paceFastSec, lapDist),
         slow: lapSplit(paceSlowSec, lapDist),
@@ -221,6 +250,42 @@ function hrZones(hrMax, hrRest) {
       high: range.high,
     }
   })
+}
+
+function hrZonesFromLthr(lthr) {
+  if (!Number.isFinite(lthr) || lthr <= 0) return []
+  return ['jog', 'zone2', 'tempo', 'threshold', 'vo2max'].map(key => {
+    const [lo, hi] = LTHR_PCTS[key]
+    const range = calcLthrRange(lthr, lo, hi)
+    return {
+      key,
+      label: ZONE_LABELS[key],
+      pct: [lo === null ? null : Math.round(lo * 100), hi === null ? null : Math.round(hi * 100)],
+      low: range.low,
+      high: range.high,
+      openHigh: key === 'vo2max',
+    }
+  })
+}
+
+function formatHrRange(hr) {
+  if (!hr) return ''
+  if (hr.low === null && hr.high !== null) return `< ${hr.high} bpm`
+  if (hr.low !== null && hr.high === null) return `${hr.low}+ bpm`
+  if (hr.low === null && hr.high === null) return ''
+  return `${hr.low}–${hr.high}${hr.openHigh ? '+' : ''} bpm`
+}
+
+function formatHrPct(pct, hrMethod) {
+  if (!pct) return ''
+  const [lo, hi] = pct
+  const isLthr = hrMethod === 'lthr'
+  const label = isLthr ? ' LTHR' : ''
+  if (lo === null && hi !== null) return `< ${hi}%${label}`
+  if (lo !== null && hi === null) return `${lo}%+${label}`
+  if (lo === null && hi === null) return ''
+  const plus = isLthr && hi >= 106 ? '+' : ''
+  return `${lo}–${hi}%${plus}${label}`
 }
 
 // === SPLIT PLANNER ===
@@ -301,12 +366,13 @@ function adjustPaceForHeat(paceSecPerKm, tempC, humidityPct) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     paceToSec, secToPace, kmToMile, lapSplit, toKmh, toMph,
-    MULTIPLIERS, HR_PCTS, ZONE_LABELS, DIST_KM,
-    calcKarvonen, calcVDOT, thresholdPaceFromVDOT, raceTimeToThresholdPace,
+    MULTIPLIERS, HR_PCTS, LTHR_PCTS, ZONE_LABELS, DIST_KM,
+    calcKarvonen, calcLthrRange, calcVDOT, thresholdPaceFromVDOT, raceTimeToThresholdPace,
     timeFromVDOT, vdotPredict, assessVdotGap,
     formatDelta, calcZones,
     paceFromTimeDistance, timeFromPaceDistance, distanceFromTimePace, secToHms,
-    riegelPredict, estimateMaxHr, hrZones, splitPlan,
+    riegelPredict, estimateMaxHr, hrZones, hrZonesFromLthr,
+    formatHrRange, formatHrPct, splitPlan,
     kmhToSecPerKm, mphToKmh, equivalentFlatKmh,
     calcDewPointC, heatPaceAdjustmentPct, adjustPaceForHeat,
   }

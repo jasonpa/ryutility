@@ -3,8 +3,8 @@ layout: default
 title: RunPace — Training Zone Calculator
 description: Calculate your personalized running training zones from a recent race time using Daniels' VDOT method.
 permalink: /run/
-updated: 2026-10-28
-last_modified_at: 2026-10-28
+updated: 2026-12-07
+last_modified_at: 2026-12-07
 ---
 <style>
   /* TOOL-SPECIFIC STYLES (theme vars, reset, header, focus, skip-link live in assets/css/site.css) */
@@ -262,15 +262,36 @@ last_modified_at: 2026-10-28
 </div>
 
 <hr class="section-divider">
+<p class="section-header">Heart Rate <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></p>
 
 <div class="field">
-  <label for="hr-max">Max HR <span style="font-weight:400">(bpm)</span></label>
-  <input type="number" id="hr-max" min="100" max="250" value="185" placeholder="185">
+  <fieldset>
+    <legend>HR Method</legend>
+    <div class="radio-group">
+      <label><input type="radio" name="hr-method" value="karvonen" checked><span>Karvonen</span></label>
+      <label><input type="radio" name="hr-method" value="lthr"><span>LTHR</span></label>
+    </div>
+  </fieldset>
 </div>
 
-<div class="field">
-  <label for="hr-rest">Resting HR <span style="font-weight:400">(bpm)</span></label>
-  <input type="number" id="hr-rest" min="30" max="120" value="50" placeholder="50">
+<div id="karvonen-fields">
+  <div class="field">
+    <label for="hr-max">Max HR <span style="font-weight:400">(bpm)</span></label>
+    <input type="number" id="hr-max" min="100" max="250" value="185" placeholder="185">
+  </div>
+
+  <div class="field">
+    <label for="hr-rest">Resting HR <span style="font-weight:400">(bpm)</span></label>
+    <input type="number" id="hr-rest" min="30" max="120" value="50" placeholder="50">
+  </div>
+</div>
+
+<div id="lthr-fields" hidden>
+  <div class="field">
+    <label for="hr-lthr">Threshold HR — LTHR <span style="font-weight:400">(bpm)</span></label>
+    <input type="number" id="hr-lthr" min="100" max="220" value="170" placeholder="170">
+    <p style="font-size:11px;color:var(--text-secondary);margin-top:4px;line-height:1.45">Joe Friel running %LTHR (watch LTHR or last 20 min avg of a 30-min TT).</p>
+  </div>
 </div>
 
 <div class="field">
@@ -371,13 +392,13 @@ last_modified_at: 2026-10-28
     <li>fraction = 0.8 + 0.1894393·e^(−0.012778·t) + 0.2989558·e^(−0.1932605·t)</li>
     <li>VDOT = VO2 / fraction</li>
   </ul>
-  <p>Threshold pace is the velocity whose oxygen cost equals 0.88 × VDOT. A result outside VDOT 30–85 is rejected rather than shown. Heart-rate ranges, when you enter max and resting heart rate, use the Karvonen reserve method at 50–60% (easy), 60–70% (Zone 2), 75–85% (tempo), 83–90% (threshold), and 90–100% (VO2max).</p>
+  <p>Threshold pace is the velocity whose oxygen cost equals 0.88 × VDOT. A result outside VDOT 30–85 is rejected rather than shown. For heart-rate ranges, choose either <strong>Karvonen</strong> (max and resting HR at 50–60%, 60–70%, 75–85%, 83–90%, and 90–100% of reserve) or <strong>Joe Friel's running LTHR</strong> (lactate threshold HR at &lt;85%, 85–89%, 90–94%, 95–99%, and 100–106%+ of LTHR).</p>
   <p>The pace bands are this site's multipliers of that threshold pace. They are not a copy of Daniels' full easy / marathon / threshold / interval / repetition tables, which use their own intensities. Read the guide on <a href="{{ '/guides/vdot-vs-heart-rate-zones/' | relative_url }}">VDOT and heart-rate zones</a> before treating either number as a lab result.</p>
 
   <h2>Limitations</h2>
   <ul>
     <li>One recent race does not know the weather, the hills, or how tired you are today. The pace bands assume flat ground and moderate temperature.</li>
-    <li>The heart-rate bands are only as good as the max and resting values you type. Leave them blank and the page still shows pace.</li>
+    <li>The heart-rate bands are only as good as the max/resting or LTHR values you type. Leave them blank and the page still shows pace.</li>
     <li>A 5K or 10K time does not measure marathon-specific endurance. Use the zones to train, and use the <a href="{{ '/predict/' | relative_url }}">Race Time Predictor</a> only with the limits printed on that page.</li>
   </ul>
 
@@ -403,8 +424,8 @@ last_modified_at: 2026-10-28
       <p>Yes — the calculator needs a real, honest effort (a 5K or 10K time trial or race result from the last few weeks) to estimate your current fitness accurately. Old or non-maximal efforts will skew your zones.</p>
     </details>
     <details>
-      <summary>What if I don't know my max heart rate?</summary>
-      <p>Heart-rate ranges are optional. Leave Max HR and Resting HR blank and the calculator will still show pace-based and lap-split zones.</p>
+      <summary>What if I don't know my max heart rate — can I use LTHR instead?</summary>
+      <p>Yes — switch HR Method to <strong>LTHR</strong> and enter your lactate threshold heart rate (from a 30-minute time trial or watch detection) to compute zones via Joe Friel's %LTHR bands without guessing max HR. Heart-rate inputs are also optional: leave them blank to see pace and lap splits only.</p>
     </details>
     <details>
       <summary>Can I compare a goal race pace to my current fitness?</summary>
@@ -418,7 +439,7 @@ last_modified_at: 2026-10-28
   {% include related-guides.html %}
 </div>
 
-<script src="{{ '/assets/js/calc.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 // === INPUT READER ===
 function readRaceInput(distRadioName, mmId, ssId, hhId, warningId) {
@@ -437,16 +458,25 @@ function readRaceInput(distRadioName, mmId, ssId, hhId, warningId) {
   return { refPaceSec, vdot }
 }
 
+function updateHrMethodVisibility(method) {
+  document.getElementById('karvonen-fields').hidden = method === 'lthr'
+  document.getElementById('lthr-fields').hidden = method !== 'lthr'
+}
+
 function readInputs() {
+  const hrMethod = document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
   const hrMax  = parseInt(document.getElementById('hr-max').value, 10)
   const hrRest = parseInt(document.getElementById('hr-rest').value, 10)
+  const hrLthr = parseInt(document.getElementById('hr-lthr').value, 10)
   const lapDist  = parseInt(document.querySelector('input[name="lap-dist"]:checked').value, 10)
   const dispUnit = document.querySelector('input[name="disp-unit"]:checked').value
   return {
     current: readRaceInput('cur-dist', 'cur-mm', 'cur-ss', 'cur-hh', 'cur-warning'),
     target:  readRaceInput('tgt-dist', 'tgt-mm', 'tgt-ss', 'tgt-hh', 'tgt-warning'),
+    hrMethod,
     hrMax:  isNaN(hrMax)  ? null : hrMax,
     hrRest: isNaN(hrRest) ? null : hrRest,
+    hrLthr: isNaN(hrLthr) ? null : hrLthr,
     lapDist,
     dispUnit,
   }
@@ -489,7 +519,7 @@ function renderZoneCards(currentZones, targetZones, lapDist, dispUnit, hasHr) {
     const curLabel = hasTarget ? `<span class="compare-label">Current</span>` : ''
     const paceKmHtml = `${z.paceKm.lo} – ${z.paceKm.hi} <span>/km</span>`
     const paceMiHtml = `${z.paceMi.lo} – ${z.paceMi.hi} <span>/mi</span>`
-    const hrLine    = hasHr ? `<span>${z.hr.low}–${z.hr.high} bpm</span>` : ''
+    const hrLine    = hasHr ? `<span>${formatHrRange(z.hr)}</span>` : ''
     const lapLine   = `<span>${lapDist}m&nbsp;${z.lap.fast.display}–${z.lap.slow.display} (${z.lap.fast.totalSec}s–${z.lap.slow.totalSec}s)</span>`
     const speedLine = `<span>${z.speedKmh.lo}–${z.speedKmh.hi} km/h</span>`
 
@@ -497,7 +527,7 @@ function renderZoneCards(currentZones, targetZones, lapDist, dispUnit, hasHr) {
       <article class="zone-card" data-zone="${z.key}">
         <div class="zone-header">
           <h2>${z.label}</h2>
-          <span class="hr-pct">${z.hrPct[0]}–${z.hrPct[1]}%</span>
+          <span class="hr-pct">${formatHrPct(z.hrPct, z.hrMethod)}</span>
         </div>
         ${showKm ? `<div class="pace-km">${curLabel}${paceKmHtml}</div>` : ''}
         ${showMi && !showKm ? `<div class="pace-mi">${curLabel}${paceMiHtml}</div>` : ''}
@@ -530,6 +560,7 @@ function renderVdotBanner(current, target) {
 
 function render() {
   const input = readInputs()
+  updateHrMethodVisibility(input.hrMethod)
   const container = document.getElementById('zone-cards')
 
   if (!input.current) {
@@ -548,16 +579,22 @@ function render() {
     return
   }
 
-  const hasHr = input.hrMax !== null && input.hrRest !== null && input.hrMax > input.hrRest
+  const hasHr = input.hrMethod === 'lthr'
+    ? (input.hrLthr !== null && input.hrLthr >= 100 && input.hrLthr <= 230)
+    : (input.hrMax !== null && input.hrRest !== null && input.hrMax > input.hrRest)
   const currentZones = calcZones({
     refPaceSec: input.current.refPaceSec,
     refType: 'threshold',
-    hrMax: input.hrMax, hrRest: input.hrRest, lapDist: input.lapDist,
+    hrMethod: input.hrMethod,
+    hrMax: input.hrMax, hrRest: input.hrRest, hrLthr: input.hrLthr,
+    lapDist: input.lapDist,
   })
   const targetZones = input.target ? calcZones({
     refPaceSec: input.target.refPaceSec,
     refType: 'threshold',
-    hrMax: input.hrMax, hrRest: input.hrRest, lapDist: input.lapDist,
+    hrMethod: input.hrMethod,
+    hrMax: input.hrMax, hrRest: input.hrRest, hrLthr: input.hrLthr,
+    lapDist: input.lapDist,
   }) : null
 
   renderVdotBanner(input.current, input.target)
@@ -597,6 +634,15 @@ function loadFromUrl() {
   if (params.has('tmm')) document.getElementById('tgt-mm').value = params.get('tmm')
   if (params.has('tss')) document.getElementById('tgt-ss').value = params.get('tss')
 
+  const hrmode = params.get('hrmode')
+  if (hrmode === 'lthr' || (!hrmode && params.has('lthr'))) {
+    const r = document.querySelector('input[name="hr-method"][value="lthr"]')
+    if (r) r.checked = true
+  } else if (hrmode === 'karvonen') {
+    const r = document.querySelector('input[name="hr-method"][value="karvonen"]')
+    if (r) r.checked = true
+  }
+  if (params.has('lthr')) document.getElementById('hr-lthr').value = params.get('lthr')
   if (params.has('hrmax')) document.getElementById('hr-max').value = params.get('hrmax')
   if (params.has('hrrest')) document.getElementById('hr-rest').value = params.get('hrrest')
 
@@ -613,15 +659,21 @@ function loadFromUrl() {
 }
 
 document.getElementById('copy-link').addEventListener('click', async () => {
+  const hrMethod = document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
   const params = new URLSearchParams({
     cdist: document.querySelector('input[name="cur-dist"]:checked').value,
     cmm: document.getElementById('cur-mm').value,
     css: document.getElementById('cur-ss').value,
-    hrmax: document.getElementById('hr-max').value,
-    hrrest: document.getElementById('hr-rest').value,
     lap: document.querySelector('input[name="lap-dist"]:checked').value,
     unit: document.querySelector('input[name="disp-unit"]:checked').value,
   })
+  if (hrMethod === 'lthr') {
+    params.set('hrmode', 'lthr')
+    if (document.getElementById('hr-lthr').value !== '') params.set('lthr', document.getElementById('hr-lthr').value)
+  } else {
+    params.set('hrmax', document.getElementById('hr-max').value)
+    params.set('hrrest', document.getElementById('hr-rest').value)
+  }
   const chh = document.getElementById('cur-hh').value
   if (chh !== '') params.set('chh', chh)
   const tmm = document.getElementById('tgt-mm').value
@@ -646,6 +698,7 @@ document.getElementById('copy-link').addEventListener('click', async () => {
 
 // === EVENT WIRING ===
 document.getElementById('calc-form').addEventListener('input', render)
+document.getElementById('calc-form').addEventListener('change', render)
 loadFromUrl()
 render()
 
@@ -718,7 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {"@type": "Question", "name": "What is VDOT?", "acceptedAnswer": {"@type": "Answer", "text": "VDOT is a fitness metric developed by exercise physiologist Jack Daniels. It converts a race performance into a single number that predicts equivalent performances at other distances and prescribes training paces."}},
     {"@type": "Question", "name": "How accurate are the training zones?", "acceptedAnswer": {"@type": "Answer", "text": "The zones are estimates based on a validated formula, not a lab test. They're accurate enough to guide day-to-day training, but factors like heat, terrain, and fatigue will shift your actual effort on any given run."}},
     {"@type": "Question", "name": "Do I need a recent race time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the calculator needs a real, honest effort (a 5K or 10K time trial or race result from the last few weeks) to estimate your current fitness accurately. Old or non-maximal efforts will skew your zones."}},
-    {"@type": "Question", "name": "What if I don't know my max heart rate?", "acceptedAnswer": {"@type": "Answer", "text": "Heart-rate ranges are optional. Leave Max HR and Resting HR blank and the calculator will still show pace-based and lap-split zones."}},
+    {"@type": "Question", "name": "What if I don't know my max heart rate — can I use LTHR instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — switch HR Method to LTHR and enter your lactate threshold heart rate to compute zones via Joe Friel's %LTHR bands without guessing max HR. Heart-rate inputs are also optional: leave them blank to see pace and lap splits only."}},
     {"@type": "Question", "name": "Can I compare a goal race pace to my current fitness?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — fill in the optional Target Race section with a goal distance and time to see your target zones compared side-by-side with your current zones, including how much faster or slower the goal pace is."}}
   ]
 }

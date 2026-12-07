@@ -3,8 +3,8 @@ layout: default
 title: Running Training Brief — VDOT Zones, Race Predictions & Splits in One View
 description: Enter one recent race result to get your VDOT training zones, Riegel vs. VDOT race predictions, and goal race splits on a single shareable page.
 permalink: /brief/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-07
+last_modified_at: 2026-12-07
 ---
 <style>
   .brief-grid { display: grid; gap: 16px; margin-top: 16px; }
@@ -101,14 +101,34 @@ last_modified_at: 2026-11-25
       </div>
     </div>
 
-    <div class="field" style="display:flex;gap:14px;flex-wrap:wrap">
-      <div>
-        <label for="hr-max">Max HR (optional)</label>
-        <input type="number" id="hr-max" min="100" max="250" value="185" style="width:90px">
+    <div class="field">
+      <fieldset>
+        <legend>Heart rate method <span style="font-weight:400;text-transform:none">(optional)</span></legend>
+        <div class="radio-group">
+          <label><input type="radio" name="hr-method" value="karvonen" checked><span>Karvonen (Max / Rest)</span></label>
+          <label><input type="radio" name="hr-method" value="lthr"><span>LTHR (Threshold)</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="field" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+      <div id="karvonen-fields">
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <div>
+            <label for="hr-max">Max HR (optional)</label>
+            <input type="number" id="hr-max" min="100" max="250" value="185" style="width:90px">
+          </div>
+          <div>
+            <label for="hr-rest">Resting HR (optional)</label>
+            <input type="number" id="hr-rest" min="30" max="120" value="50" style="width:90px">
+          </div>
+        </div>
       </div>
-      <div>
-        <label for="hr-rest">Resting HR (optional)</label>
-        <input type="number" id="hr-rest" min="30" max="120" value="50" style="width:90px">
+      <div id="lthr-fields" hidden>
+        <div>
+          <label for="hr-lthr">Threshold HR — LTHR (optional)</label>
+          <input type="number" id="hr-lthr" min="100" max="220" value="170" placeholder="170" style="width:90px">
+        </div>
       </div>
       <div>
         <fieldset>
@@ -188,7 +208,7 @@ last_modified_at: 2026-11-25
 <script>
 const $ = id => document.getElementById(id)
 const LABELS = { '5k': '5K', '10k': '10K', half: 'Half marathon', full: 'Marathon' }
-const BRIEF_URL_KEYS = ['dist', 'hh', 'mm', 'ss', 'tdist', 'thh', 'tmm', 'tss', 'hrmax', 'hrrest', 'unit']
+const BRIEF_URL_KEYS = ['dist', 'hh', 'mm', 'ss', 'tdist', 'thh', 'tmm', 'tss', 'hrmode', 'hrmax', 'hrrest', 'lthr', 'unit']
 function hasBriefUrlParams() {
   const p = new URLSearchParams(window.location.search)
   return BRIEF_URL_KEYS.some(k => p.has(k))
@@ -209,6 +229,15 @@ function splitHms(totalSec) {
   }
 }
 
+function getHrMethod() {
+  return document.querySelector('input[name="hr-method"]:checked')?.value || 'karvonen'
+}
+
+function updateHrMethodVisibility(method) {
+  $('karvonen-fields').hidden = method === 'lthr'
+  $('lthr-fields').hidden = method !== 'lthr'
+}
+
 function render() {
   const dist = document.querySelector('input[name="dist"]:checked').value
   const h = parseInt($('time-hh').value, 10) || 0
@@ -220,9 +249,14 @@ function render() {
   $('target-time-field').hidden = !tdist
 
   const unit = document.querySelector('input[name="unit"]:checked').value
+  const hrMethod = getHrMethod()
+  updateHrMethodVisibility(hrMethod)
   const hrMax = parseInt($('hr-max').value, 10)
   const hrRest = parseInt($('hr-rest').value, 10)
-  const hasHr = !isNaN(hrMax) && !isNaN(hrRest) && hrMax > hrRest
+  const hrLthr = parseInt($('hr-lthr').value, 10)
+  const hasHr = hrMethod === 'lthr'
+    ? (!isNaN(hrLthr) && hrLthr >= 100 && hrLthr <= 230)
+    : (!isNaN(hrMax) && !isNaN(hrRest) && hrMax > hrRest)
 
   const threshPace = t1 > 0 ? raceTimeToThresholdPace(dist, t1) : null
   if (!threshPace) {
@@ -264,11 +298,15 @@ function render() {
   // 1. Zones
   const zones = calcZones({
     refPaceSec: threshPace, refType: 'threshold',
-    hrMax: hasHr ? hrMax : 185, hrRest: hasHr ? hrRest : 50, lapDist: 400,
+    hrMethod,
+    hrMax: hasHr && hrMethod === 'karvonen' ? hrMax : 185,
+    hrRest: hasHr && hrMethod === 'karvonen' ? hrRest : 50,
+    hrLthr: hasHr && hrMethod === 'lthr' ? hrLthr : 170,
+    lapDist: 400,
   })
   $('brief-zones').innerHTML = zones.map(z => {
     const p = unit === 'mile' ? `${z.paceMi.lo}–${z.paceMi.hi} /mi` : `${z.paceKm.lo}–${z.paceKm.hi} /km`
-    const hr = hasHr ? `<div class="hr-val">${z.hr.low}–${z.hr.high} bpm (${z.hrPct[0]}–${z.hrPct[1]}%)</div>` : ''
+    const hr = hasHr ? `<div class="hr-val">${formatHrRange(z.hr)} (${formatHrPct(z.hrPct, z.hrMethod)})</div>` : ''
     return `<div class="brief-zone-item"><strong>${z.label}</strong><div class="pace-val">${p}</div>${hr}</div>`
   }).join('')
 
@@ -297,7 +335,15 @@ function render() {
 
   // Cross-links
   const runParams = new URLSearchParams({ cdist: dist, chh: h, cmm: m, css: s, unit })
-  if (hasHr) { runParams.set('hrmax', hrMax); runParams.set('hrrest', hrRest) }
+  if (hasHr) {
+    if (hrMethod === 'lthr') {
+      runParams.set('hrmode', 'lthr')
+      runParams.set('lthr', hrLthr)
+    } else {
+      runParams.set('hrmax', hrMax)
+      runParams.set('hrrest', hrRest)
+    }
+  }
   if (tdist && targetSec > 0) {
     const ts = splitHms(targetSec)
     runParams.set('tdist', tdist); runParams.set('thh', ts.hh); runParams.set('tmm', ts.mm); runParams.set('tss', ts.ss)
@@ -329,6 +375,15 @@ function loadFromUrl() {
   if (p.has('thh')) $('tgt-hh').value = p.get('thh')
   if (p.has('tmm')) $('tgt-mm').value = p.get('tmm')
   if (p.has('tss')) $('tgt-ss').value = p.get('tss')
+  const hrmode = p.get('hrmode')
+  if (hrmode === 'lthr' || (!hrmode && p.has('lthr'))) {
+    const r = document.querySelector('input[name="hr-method"][value="lthr"]')
+    if (r) r.checked = true
+  } else if (hrmode === 'karvonen') {
+    const r = document.querySelector('input[name="hr-method"][value="karvonen"]')
+    if (r) r.checked = true
+  }
+  if (p.has('lthr')) $('hr-lthr').value = p.get('lthr')
   if (p.has('hrmax')) $('hr-max').value = p.get('hrmax')
   if (p.has('hrrest')) $('hr-rest').value = p.get('hrrest')
   const unit = p.get('unit')
@@ -339,12 +394,19 @@ function loadFromUrl() {
 }
 
 $('copy-link').addEventListener('click', async () => {
+  const hrMethod = getHrMethod()
   const p = new URLSearchParams({
     dist: document.querySelector('input[name="dist"]:checked').value,
     hh: $('time-hh').value, mm: $('time-mm').value, ss: $('time-ss').value,
     unit: document.querySelector('input[name="unit"]:checked').value,
-    hrmax: $('hr-max').value, hrrest: $('hr-rest').value,
   })
+  if (hrMethod === 'lthr') {
+    p.set('hrmode', 'lthr')
+    if ($('hr-lthr').value !== '') p.set('lthr', $('hr-lthr').value)
+  } else {
+    p.set('hrmax', $('hr-max').value)
+    p.set('hrrest', $('hr-rest').value)
+  }
   const tdist = document.querySelector('input[name="tdist"]:checked').value
   if (tdist) {
     p.set('tdist', tdist)
@@ -379,8 +441,13 @@ function applyProfile(prof) {
   if (prof.targetMm !== undefined) $('tgt-mm').value = prof.targetMm
   if (prof.targetSs !== undefined) $('tgt-ss').value = prof.targetSs
   if (prof.targetDate) $('target-date').value = prof.targetDate
+  if (prof.hrMethod === 'lthr' || prof.hrMethod === 'karvonen') {
+    const r = document.querySelector(`input[name="hr-method"][value="${prof.hrMethod}"]`)
+    if (r) r.checked = true
+  }
   if (prof.hrMax) $('hr-max').value = prof.hrMax
   if (prof.hrRest) $('hr-rest').value = prof.hrRest
+  if (prof.hrLthr) $('hr-lthr').value = prof.hrLthr
   if (prof.unit === 'km' || prof.unit === 'mile') {
     const r = document.querySelector(`input[name="unit"][value="${prof.unit}"]`)
     if (r) r.checked = true
@@ -389,6 +456,7 @@ function applyProfile(prof) {
 
 $('print-btn').addEventListener('click', () => window.print())
 $('brief-form').addEventListener('input', render)
+$('brief-form').addEventListener('change', render)
 document.addEventListener('DOMContentLoaded', () => {
   const hasUrl = hasBriefUrlParams()
   if (!hasUrl && window.ryProfile) {
@@ -408,7 +476,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const ok = window.ryProfile.saveProfile({
       dist: document.querySelector('input[name="dist"]:checked').value,
       hh: $('time-hh').value, mm: $('time-mm').value, ss: $('time-ss').value,
-      hrMax: $('hr-max').value, hrRest: $('hr-rest').value,
+      hrMethod: getHrMethod(),
+      hrMax: $('hr-max').value, hrRest: $('hr-rest').value, hrLthr: $('hr-lthr').value,
       unit: document.querySelector('input[name="unit"]:checked').value,
       targetDist: document.querySelector('input[name="tdist"]:checked').value,
       targetHh: $('tgt-hh').value, targetMm: $('tgt-mm').value, targetSs: $('tgt-ss').value,
