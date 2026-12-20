@@ -36,3 +36,9 @@ Tests use a hand-rolled `test()`/`assert` helper (see any file in `tests/`) and 
 **Shared page chrome**: `_layouts/default.html` includes `head-meta.html`, `header.html`, `footer.html`, `cookie-banner.html`, `site.js` — edit these once rather than per-page. Tool/guide cross-link cards (`related-tools.html`, `related-guides.html`, `tool-links.html`) all reuse the same `.related-tools`/`.related-grid`/`.related-card` CSS classes in `assets/css/site.css` rather than each having their own styles.
 
 **`_site/`** is the generated build output — don't edit it directly.
+
+## State and shared rules
+
+See `AGENTS.md` (imported below): project state is in `STATUS.md`, decisions in `DECISIONS.md`.
+
+@AGENTS.md

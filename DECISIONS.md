@@ -1,0 +1,8 @@
+# DECISIONS
+
+One line per decision, newest at the bottom. Don't delete a changed decision; add a new line that says what it replaces.
+The first entries were copied from repo docs and commits on 2026-12-20.
+
+- 2026-11-25: Code is MIT; guide and explainer text is CC BY-NC 4.0; the Ryutility name, domain and look are covered by TRADEMARKS.md.
+- 2026-11-25: All calculator math lives in `assets/js/calc.js`, shared by the pages and the Node tests (see CLAUDE.md).
+- 2026-12-19: Deploy Pages with GitHub Actions instead of the branch build; the Jekyll build is unchanged (PR #17).

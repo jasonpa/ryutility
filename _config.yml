@@ -22,6 +22,9 @@ exclude:
   - .playwright-mcp
   - README.md
   - CLAUDE.md
+  - AGENTS.md
+  - STATUS.md
+  - DECISIONS.md
   - LICENSE
   - CONTENT-LICENSE.md
   - TRADEMARKS.md
