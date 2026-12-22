@@ -1,6 +1,6 @@
 # STATUS
 
-_Last updated: 2026-12-20 · first written from the growth roadmap, `docs/astro-migration/REVIEW.md` and the commit log_
+_Last updated: 2026-12-22_
 
 Agents that finish work update "Now", "Next", "Open questions" and the date. Decisions go in [DECISIONS.md](DECISIONS.md).
 
@@ -12,6 +12,7 @@ Agents that finish work update "Now", "Next", "Open questions" and the date. Dec
 
 ## Next
 
+- Cloudflare hosting move: reviewed only, not started ([REVIEW.md](docs/cloudflare-hosting/REVIEW.md) recommends no move for now; if the repo must go private, move after ryu.clinic with the same steps, separately from the Astro move).
 - Astro move: reviewed only, not started ([REVIEW.md](docs/astro-migration/REVIEW.md) recommends Astro without Tailwind, in two steps, after AdSense review if one is running).
 
 ## Open questions
