@@ -8,10 +8,10 @@ updated: 2026-12-07
 last_modified_at: 2026-12-07
 ---
 <style>
-  .brief-grid { display: grid; gap: 16px; margin-top: 16px; }
+  .brief-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .brief-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 18px;
+    border-radius: var(--radius-lg); padding: 16px 18px; box-shadow: var(--shadow); min-width: 0;
   }
   .brief-card-head {
     display: flex; justify-content: space-between; align-items: baseline;
@@ -28,10 +28,9 @@ last_modified_at: 2026-12-07
     padding: 12px 14px; margin-bottom: 10px; font-size: 14px;
   }
   .brief-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
-  .brief-btn-primary { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .brief-subgrid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .brief-zone-item {
-    border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px;
     background: var(--bg);
   }
   .brief-zone-item strong { display: block; font-size: 12px; color: var(--text-secondary); }
@@ -48,6 +47,7 @@ last_modified_at: 2026-12-07
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="brief-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -98,7 +98,7 @@ last_modified_at: 2026-12-07
       </div>
       <div style="margin-top:10px">
         <label for="target-date">목표 대회 날짜 (선택)</label>
-        <input type="date" id="target-date" style="padding:6px 8px;border:1px solid var(--border-strong);border-radius:6px;background:var(--bg);color:var(--text-primary);font-size:14px">
+        <input type="date" id="target-date">
       </div>
     </div>
 
@@ -142,12 +142,13 @@ last_modified_at: 2026-12-07
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section id="brief-output" aria-live="polite" hidden>
     <div id="brief-banner" class="brief-banner"></div>
 
     <div class="brief-actions">
-      <button type="button" id="save-baseline" class="share-btn brief-btn-primary">내 기준값으로 저장</button>
+      <button type="button" id="save-baseline" class="share-btn share-btn-primary">내 기준값으로 저장</button>
       <button type="button" id="copy-link" class="share-btn">브리프 링크 복사</button>
       <button type="button" id="print-btn" class="share-btn">인쇄하기</button>
       <button type="button" id="clear-baseline" class="share-btn" hidden>저장 초기화</button>
@@ -168,12 +169,14 @@ last_modified_at: 2026-12-07
           <h2>2. 예상 완주 기록 (Riegel vs VDOT)</h2>
           <a id="link-predict" href="{{ '/ko/predict/' | relative_url }}">기록 예측기 열기 →</a>
         </div>
+        <div class="table-scroll">
         <table class="result-table">
           <thead>
             <tr><th>거리</th><th>Riegel</th><th>VDOT</th><th>페이스</th></tr>
           </thead>
           <tbody id="brief-predict-body"></tbody>
         </table>
+        </div>
       </article>
 
       <article class="brief-card">
@@ -182,12 +185,14 @@ last_modified_at: 2026-12-07
           <a id="link-splits" href="{{ '/ko/splits/' | relative_url }}">전체 스플릿 표 만들기 →</a>
         </div>
         <p id="brief-split-note" style="font-size:13px;color:var(--text-secondary);margin-bottom:8px"></p>
+        <div class="table-scroll">
         <table class="result-table">
           <thead>
             <tr><th>구간</th><th>구간 페이스</th><th>누적 시간</th></tr>
           </thead>
           <tbody id="brief-splits-body"></tbody>
         </table>
+        </div>
         <p style="font-size:12.5px;color:var(--text-secondary);margin-top:10px">
           더운 날 레이스인가요? <a id="link-heat" href="{{ '/ko/heat-pace/' | relative_url }}">기온·습도 페이스 보정 계산하기 →</a>
         </p>
@@ -201,6 +206,8 @@ last_modified_at: 2026-12-07
   </section>
 
   <p id="brief-empty" class="tool-content" style="color:var(--text-secondary);font-size:13px">VDOT 30–85 범위의 최근 완주 기록을 입력하면 훈련 브리프가 생성됩니다.</p>
+  </div>
+  </div>
 
   {% include related-tools.html %}
 </div>

@@ -14,6 +14,7 @@ last_modified_at: 2026-11-25
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -38,15 +39,18 @@ last_modified_at: 2026-11-25
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section aria-live="polite">
     <p id="vdot-summary" class="tool-content" style="margin:0 0 8px;padding:0;font-size:13px;color:var(--text-secondary)" hidden></p>
+    <div class="table-scroll">
     <table class="result-table" id="predict-table" hidden>
       <thead>
         <tr><th>거리</th><th>Riegel</th><th>VDOT</th><th>페이스 /km</th><th>스플릿</th></tr>
       </thead>
       <tbody id="predict-body"></tbody>
     </table>
+    </div>
     <div class="share-row" id="share-row" hidden>
       <button type="button" id="save-inputs" class="share-btn share-btn-primary">입력값 저장</button>
       <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
@@ -59,6 +63,8 @@ last_modified_at: 2026-11-25
     </details>
     <p class="tool-content" id="empty-msg" style="color:var(--text-secondary);font-size:13px">예상 기록을 보려면 위에서 최근 완주 시간을 입력하세요.</p>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>예측 공식: Riegel vs VDOT</h2>

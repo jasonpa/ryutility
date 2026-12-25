@@ -13,6 +13,7 @@ last_modified_at: 2026-10-28
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <label for="speed">Treadmill speed</label>
@@ -29,6 +30,7 @@ last_modified_at: 2026-10-28
       <input type="number" id="incline" min="0" max="15" step="0.5" value="1">
     </div>
   </form>
+  <div class="tool-results">
 
   <section id="results" class="result-cards" aria-live="polite" hidden>
     <div class="result-card"><span class="label">Belt pace / km</span><span class="value" id="out-pace-km">–</span></div>
@@ -45,11 +47,15 @@ last_modified_at: 2026-10-28
 
   <section aria-live="polite">
     <h2 style="font-size:14px;font-weight:700;margin:8px 0">Conversion chart at your incline</h2>
+    <div class="table-scroll">
     <table class="result-table">
       <thead><tr><th>km/h</th><th>mph</th><th>Pace /km</th><th>Pace /mi</th><th>Flat-equivalent /km</th></tr></thead>
       <tbody id="chart-body"></tbody>
     </table>
+    </div>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>How treadmill conversion works</h2>

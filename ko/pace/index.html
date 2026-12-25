@@ -14,6 +14,7 @@ last_modified_at: 2026-11-25
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -68,6 +69,7 @@ last_modified_at: 2026-11-25
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section id="results" class="result-cards" aria-live="polite" hidden>
     <div class="result-card"><span class="label">페이스 / km</span><span class="value" id="out-pace-km">–</span></div>
@@ -82,6 +84,8 @@ last_modified_at: 2026-11-25
     <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
     <button type="button" id="clear-inputs" class="share-btn" hidden>저장 초기화</button>
     <span id="copy-status" class="share-status" aria-live="polite"></span>
+  </div>
+  </div>
   </div>
 
   <section class="tool-content">

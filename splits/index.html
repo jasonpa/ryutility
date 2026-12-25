@@ -20,6 +20,7 @@ last_modified_at: 2026-10-28
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -62,13 +63,16 @@ last_modified_at: 2026-10-28
       </fieldset>
     </div>
   </form>
+  <div class="tool-results">
 
   <section aria-live="polite">
+    <div class="table-scroll">
     <table class="result-table" id="splits-table" hidden>
       <thead><tr><th>#</th><th>At distance</th><th>Split</th><th>Cumulative</th></tr></thead>
       <tbody id="splits-body"></tbody>
     </table>
-    <button type="button" id="print-btn" class="tool-form" style="cursor:pointer;padding:8px 16px;font-size:13px" hidden>Print pace table</button>
+    </div>
+    <button type="button" id="print-btn" class="share-btn" style="margin-bottom:12px" hidden>Print pace table</button>
     <div class="share-row" id="share-row" hidden>
       <button type="button" id="save-inputs" class="share-btn share-btn-primary">Save inputs</button>
       <button type="button" id="copy-link" class="share-btn">Copy share link</button>
@@ -77,6 +81,8 @@ last_modified_at: 2026-10-28
     </div>
     <p id="empty-msg" style="color:var(--text-secondary);font-size:13px">Enter a goal time above to build your split table.</p>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>How to use a split table</h2>
