@@ -13,6 +13,7 @@ last_modified_at: 2026-10-28
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -37,15 +38,18 @@ last_modified_at: 2026-10-28
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section aria-live="polite">
     <p id="vdot-summary" class="tool-content" style="margin:0 0 8px;padding:0;font-size:13px;color:var(--text-secondary)" hidden></p>
+    <div class="table-scroll">
     <table class="result-table" id="predict-table" hidden>
       <thead>
         <tr><th>Distance</th><th>Riegel</th><th>VDOT</th><th>Pace /km</th><th>Plan</th></tr>
       </thead>
       <tbody id="predict-body"></tbody>
     </table>
+    </div>
     <div class="share-row" id="share-row" hidden>
       <button type="button" id="save-inputs" class="share-btn share-btn-primary">Save inputs</button>
       <button type="button" id="copy-link" class="share-btn">Copy share link</button>
@@ -58,6 +62,8 @@ last_modified_at: 2026-10-28
     </details>
     <p class="tool-content" id="empty-msg" style="color:var(--text-secondary);font-size:13px">Enter a recent finish time above to see predictions.</p>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>How race time prediction works</h2>

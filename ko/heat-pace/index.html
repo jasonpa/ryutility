@@ -14,6 +14,7 @@ last_modified_at: 2026-11-25
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <label>기준 페이스 (선선한 날씨 기준)</label>
@@ -54,6 +55,7 @@ last_modified_at: 2026-11-25
       <span id="copy-status" class="share-status" aria-live="polite"></span>
     </div>
   </form>
+  <div class="tool-results">
 
   <section id="results" class="result-cards" aria-live="polite">
     <div class="result-card"><span class="label">보정 페이스 / km</span><span class="value" id="out-pace-km">–</span><span class="sub" id="out-delta-km"></span></div>
@@ -64,13 +66,17 @@ last_modified_at: 2026-11-25
 
   <section aria-live="polite">
     <h2 style="font-size:15px;font-weight:600;margin:10px 0">기온 + 이슬점(°F 합산) 구간별 페이스 지연표</h2>
+    <div class="table-scroll">
     <table class="result-table">
       <thead>
         <tr><th>기온 + 이슬점 (°F)</th><th>지연율</th><th>보정 페이스 /km</th><th>보정 페이스 /mi</th></tr>
       </thead>
       <tbody id="threshold-body"></tbody>
     </table>
+    </div>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>더위 보정 원리</h2>

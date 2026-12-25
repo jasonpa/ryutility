@@ -14,6 +14,7 @@ last_modified_at: 2026-12-07
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -48,12 +49,15 @@ last_modified_at: 2026-12-07
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section aria-live="polite">
+    <div class="table-scroll">
     <table class="result-table" id="zones-table" hidden>
       <thead><tr><th>존 (Zone)</th><th>강도</th><th>목표 심박수</th></tr></thead>
       <tbody id="zones-body"></tbody>
     </table>
+    </div>
     <div class="share-row" id="share-row" hidden>
       <button type="button" id="save-inputs" class="share-btn share-btn-primary">입력값 저장</button>
       <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
@@ -62,6 +66,8 @@ last_modified_at: 2026-12-07
     </div>
     <p id="empty-msg" style="color:var(--text-secondary);font-size:13px">심박수 존을 보려면 최대 심박수 또는 나이를 입력하세요.</p>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>두 가지 심박수 존 계산 방식</h2>

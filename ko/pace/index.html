@@ -14,6 +14,7 @@ last_modified_at: 2026-11-25
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -41,7 +42,7 @@ last_modified_at: 2026-11-25
     <div class="field" id="field-dist">
       <label for="dist">거리</label>
       <div class="time-inputs">
-        <input type="number" id="dist" min="0" step="0.01" value="10" placeholder="10" style="width:80px" aria-label="거리">
+        <input type="number" id="dist" min="0" step="0.01" value="10" placeholder="10" style="width:104px" aria-label="거리">
         <select id="dist-unit" aria-label="거리 단위">
           <option value="km" selected>km</option>
           <option value="mi">마일(mi)</option>
@@ -68,6 +69,7 @@ last_modified_at: 2026-11-25
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section id="results" class="result-cards" aria-live="polite" hidden>
     <div class="result-card"><span class="label">페이스 / km</span><span class="value" id="out-pace-km">–</span></div>
@@ -82,6 +84,8 @@ last_modified_at: 2026-11-25
     <button type="button" id="copy-link" class="share-btn">공유 링크 복사</button>
     <button type="button" id="clear-inputs" class="share-btn" hidden>저장 초기화</button>
     <span id="copy-status" class="share-status" aria-live="polite"></span>
+  </div>
+  </div>
   </div>
 
   <section class="tool-content">

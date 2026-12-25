@@ -13,6 +13,7 @@ last_modified_at: 2026-12-07
     {% include page-updated.html %}
   </div>
 
+  <div class="tool-layout">
   <form id="calc-form" class="tool-form" autocomplete="off" novalidate>
     <div class="field">
       <fieldset>
@@ -47,12 +48,15 @@ last_modified_at: 2026-12-07
       </div>
     </div>
   </form>
+  <div class="tool-results">
 
   <section aria-live="polite">
+    <div class="table-scroll">
     <table class="result-table" id="zones-table" hidden>
       <thead><tr><th>Zone</th><th>Intensity</th><th>Heart rate</th></tr></thead>
       <tbody id="zones-body"></tbody>
     </table>
+    </div>
     <div class="share-row" id="share-row" hidden>
       <button type="button" id="save-inputs" class="share-btn share-btn-primary">Save inputs</button>
       <button type="button" id="copy-link" class="share-btn">Copy share link</button>
@@ -61,6 +65,8 @@ last_modified_at: 2026-12-07
     </div>
     <p id="empty-msg" style="color:var(--text-secondary);font-size:13px">Enter your max heart rate (or age) to see your zones.</p>
   </section>
+  </div>
+  </div>
 
   <section class="tool-content">
     <h2>How heart rate zones are calculated</h2>
