@@ -9,7 +9,7 @@ Agents that finish work update "Now", "Next", "Open questions" and the date. Dec
 - Live at ryutility.com. Since PR #17 (2026-12-19) GitHub Actions builds the Jekyll site and deploys Pages; the build itself is unchanged.
 - Growth roadmap Phases 1–4 are done ([plan](docs/superpowers/plans/2026-11-25-growth-roadmap.md), live 2026-11-25).
 - Since then: per-calculator save/clear (#13), Joe Friel LTHR heart-rate zones (#14), return hreflang tags on English guides (#16), all merged.
-- UI redesign applied in draft PR #20 ([PROPOSAL.md](docs/ui-redesign/PROPOSAL.md)). Not merged or deployed.
+- UI redesign (PR #20, [PROPOSAL.md](docs/ui-redesign/PROPOSAL.md)) merged 2026-12-24; merging to master deploys.
 
 ## Next
 
@@ -18,4 +18,3 @@ Agents that finish work update "Now", "Next", "Open questions" and the date. Dec
 ## Open questions
 
 1. Whether to start the Astro move, and when (depends on the AdSense status, which the repo doesn't show).
-2. When to merge PR #20. Needs a visual check on phone and desktop and a real Jekyll build first.
