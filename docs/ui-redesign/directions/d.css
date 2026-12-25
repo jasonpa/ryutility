@@ -1,0 +1,39 @@
+/* Direction A+B — preview only, not loaded by the site.
+   A's rounded bordered boxes and colours (site.css) with B's large type. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+html[data-direction="d"] {
+  --font-sans: 'Barlow', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  --font-serif: 'Barlow Condensed', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+}
+html[data-direction="d"] body { font-size: 16px; }
+html[data-direction="d"] :is(.tool-form, .result-card, .summary-card, .zone-card, .table-scroll, .tool-card, .related-card, .guide-card, .brief-card, .input-panel) { border-color: var(--border-strong); }
+html[data-direction="d"] .site-title { font-size: 28px; text-transform: uppercase; letter-spacing: 0.01em; }
+html[data-direction="d"] .site-nav a { font-size: 16px; }
+html[data-direction="d"] :is(.home h1, .tool-heading h1, .guide-hub h1, .guide-page h1, .content-page h1) {
+  font-size: clamp(40px, 8vw, 68px); font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: uppercase;
+}
+html[data-direction="d"] :is(.tool-content h2, .related-tools h2, .guides-teaser h2, .home-method h2, .brief-card h2, .guide-page h2, .content-page h2) { font-size: 26px; font-weight: 700; letter-spacing: 0; }
+html[data-direction="d"] :is(.tool-card h2, .guide-card h2) { font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: 0; }
+html[data-direction="d"] :is(.tool-card p, .tool-heading p, .tagline, .tool-content p, .tool-content li, .home-intro) { font-size: 16px; }
+html[data-direction="d"] :is(.guide-page p, .guide-page li, .content-page p, .content-page li) { font-family: var(--font-sans); }
+/* controls */
+html[data-direction="d"] :is(.tool-form, .input-panel) :is(label, legend) { font-size: 16px; }
+html[data-direction="d"] :is(.tool-form, .input-panel) :is(input[data-num-input], input[type="number"], input[type="date"], select) { height: 48px; font-size: 20px; font-weight: 600; }
+html[data-direction="d"] :is(.tool-form, .input-panel) .radio-group label { min-height: 42px; font-size: 15px; }
+html[data-direction="d"] :is(.share-btn, .quick-buttons button) { min-height: 42px; font-size: 15px; font-weight: 600; }
+/* large numbers */
+html[data-direction="d"] :is(.result-card .label, .summary-card .zone-label) { font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+html[data-direction="d"] .result-card .value { font-family: var(--font-serif); font-size: clamp(36px, 5vw, 50px); line-height: 1.05; letter-spacing: 0; }
+html[data-direction="d"] .summary-cards { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+html[data-direction="d"] .summary-card .pace-range { font-family: var(--font-serif); font-size: clamp(22px, 2.6vw, 26px); line-height: 1.2; }
+html[data-direction="d"] .zone-header h2 { font-size: 20px; }
+html[data-direction="d"] .pace-km { font-family: var(--font-serif); font-size: 36px; line-height: 1.1; }
+/* long tables (splits, zones): large digits, still fit a phone */
+html[data-direction="d"] .result-table th { font-size: 14px; font-weight: 600; }
+html[data-direction="d"] .result-table td { font-family: var(--font-serif); font-size: 21px; font-weight: 600; line-height: 1.25; }
+html[data-direction="d"] .result-table tbody tr:nth-child(even) { background: var(--surface-alt); }
+@media (max-width: 480px) {
+  html[data-direction="d"] .result-table th { font-size: 13px; }
+  html[data-direction="d"] .result-table td { font-size: 19px; }
+  html[data-direction="d"] .result-table :is(th, td) { padding: 8px 6px; }
+}

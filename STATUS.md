@@ -18,4 +18,4 @@ Agents that finish work update "Now", "Next", "Open questions" and the date. Dec
 ## Open questions
 
 1. Whether to start the Astro move, and when (depends on the AdSense status, which the repo doesn't show).
-2. Which design direction (A, B or C in PROPOSAL.md). Screen layout still needs a visual check on phone, tablet and desktop.
+2. Whether to adopt the A+B combination (PROPOSAL.md). Screen layout still needs a visual check on phone, tablet and desktop.
