@@ -10,6 +10,10 @@ The calculators in `assets/js/calc.js` implement published, established equation
 - **ACSM Running Equation** — American College of Sports Medicine metabolic equation for flat and inclined running.
 - **Magnus-Tetens Dew Point Approximation** — Alduchov & Eskridge (1996) coefficients for vapor pressure / dew point.
 
+## Fonts (self-hosted, SIL Open Font License 1.1)
+- **Barlow** and **Barlow Condensed** by Jeremy Tribby — license in `assets/fonts/barlow/OFL.txt`.
+- **Pretendard** by Kil Hyung-jin — license in `assets/fonts/pretendard/OFL.txt`.
+
 ## Software & Hosting Dependencies
 - Built as a static site with **Jekyll** (MIT License) and `jekyll-sitemap` (MIT License).
 - Deployed via GitHub Pages.

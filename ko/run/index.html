@@ -10,9 +10,9 @@ last_modified_at: 2026-12-07
 <style>
   .tool-heading { max-width: calc(var(--content) + 32px); margin: 0 auto; padding: 24px 16px 4px; }
   .tool-heading h1 {
-    font-family: var(--font-serif); font-size: clamp(24px, 3.6vw, 32px); font-weight: 600; letter-spacing: -0.02em;
+    font-family: var(--font-display); font-size: clamp(40px, 8vw, 64px); font-weight: 700; line-height: 1; text-transform: uppercase;
   }
-  .tool-heading p { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+  .tool-heading p { font-size: 16px; color: var(--text-secondary); margin-top: 4px; }
 
   main {
     display: flex; flex-direction: column; gap: 16px;
@@ -23,7 +23,7 @@ last_modified_at: 2026-12-07
   }
 
   .input-panel {
-    background: var(--surface); border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 18px;
   }
   .input-panel select { width: 100%; }
@@ -42,19 +42,18 @@ last_modified_at: 2026-12-07
   .output-panel { flex: 1; min-width: 0; }
 
   .summary-cards {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 8px; margin-bottom: 16px;
   }
   .summary-card {
-    background: var(--surface); border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border-strong);
     border-radius: var(--radius); padding: 10px 12px;
   }
   .summary-card .zone-label {
-    font-size: 11px; font-weight: 600; color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.05em; display: block;
+    font-size: 14px; font-weight: 600; color: var(--text-muted); display: block;
   }
   .summary-card .pace-range {
-    font-size: clamp(13px, 3.5vw, 17px); font-weight: 700; display: block; margin-top: 2px;
+    font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 26px); font-weight: 700; line-height: 1.2; display: block; margin-top: 2px;
     color: var(--accent); font-variant-numeric: tabular-nums;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -64,7 +63,7 @@ last_modified_at: 2026-12-07
     .zone-cards { grid-template-columns: 1fr 1fr; }
   }
   .zone-card {
-    background: var(--surface); border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border-strong);
     border-radius: var(--radius); padding: 14px 16px;
     border-left: 3px solid var(--zone-color, var(--border));
     min-width: 0; overflow: hidden;
@@ -77,10 +76,10 @@ last_modified_at: 2026-12-07
 
   .zone-header { display: flex; justify-content: space-between;
     align-items: baseline; margin-bottom: 6px; }
-  .zone-header h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+  .zone-header h2 { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
   .hr-pct { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-  .pace-km  { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pace-km  { font-family: var(--font-display); font-size: 36px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
   .pace-mi  { font-size: 14px; color: var(--text-secondary); margin-top: 1px; font-variant-numeric: tabular-nums; }
   .zone-meta {
     display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;
