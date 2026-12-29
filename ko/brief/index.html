@@ -4,8 +4,8 @@ lang: ko
 title: 러닝 훈련 브리프 — VDOT 훈련 존 · 기록 예측 · 스플릿 한 번에 보기
 description: 최근 대회 기록 하나를 입력하면 VDOT 훈련 존, Riegel·VDOT 기록 예측, 목표 레이스 스플릿을 한 화면에 요약하고 각 도구로 바로 연결합니다.
 permalink: /ko/brief/
-updated: 2026-12-07
-last_modified_at: 2026-12-07
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <style>
   .brief-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -209,8 +209,104 @@ last_modified_at: 2026-12-07
   </div>
   </div>
 
+  <section class="tool-content">
+    <h2>훈련 브리프가 통합하는 4가지 모델</h2>
+    <p>새 훈련 사이클을 시작할 때마다 러너들은 보통 훈련 페이스 계산기, 심박수 존 계산기, 대회 기록 예측기, 스플릿 표 생성기를 따로 열어야 합니다. <strong>러닝 훈련 브리프</strong>는 최근 완주 기록 하나로 Ryutility의 공유 수학 라이브러리(<code>calc.js</code>)를 통해 네 가지 핵심 지표를 한 화면에서 일관되게 계산합니다.</p>
+    <ul>
+      <li><strong>VDOT 훈련 존 (Jack Daniels):</strong> 최근 5K, 10K, 하프, 풀코스 기록을 유산소 산소소비량 지표(VDOT)로 환산해 역치 페이스를 구하고, 이지/조깅(역치의 1.25–1.35배)부터 VO2max(0.90–0.95배)까지 5단계 페이스를 생성합니다.</li>
+      <li><strong>심박수 가드레일 (카르보넨 · Joe Friel LTHR):</strong> 각 페이스 존에 카르보넨 예비심박수(최대·안정시 심박수) 또는 Joe Friel의 러닝 젖산 역치 심박수(%LTHR) 범위를 함께 표시해, 더위나 피로 시 페이스를 고집하다 과훈련에 빠지는 일을 막습니다.</li>
+      <li><strong>Riegel vs VDOT 병렬 기록 예측:</strong> Pete Riegel(1981)의 1.06 지수 공식(<code>T2 = T1 × (D2 ÷ D1)<sup>1.06</sup></code>)과 Daniels VDOT 등가 기록을 나란히 비교해 단거리 기록이 마라톤을 과대평가하는 지점을 즉시 확인할 수 있습니다.</li>
+      <li><strong>구간 스플릿 미리보기 &amp; D-day 카운트다운:</strong> 목표 대회와 날짜를 선택하면 남은 일수(<code>D-day</code>)와 함께 1km/5km/1마일 단위 이븐 스플릿 미리보기를 만들고, 각 상세 계산기로 입력값을 그대로 넘기는 딥링크를 생성합니다.</li>
+    </ul>
+
+    <h2>목표 VDOT 격차(Gap) 해석 기준</h2>
+    <p>목표 대회와 목표 시간을 추가로 입력하면 현재 VDOT 대비 상승폭을 4단계로 자동 판정합니다.</p>
+    <ul>
+      <li><strong>유지 (0 이하):</strong> 현재 유산소 체력으로 충분히 소화 가능한 목표입니다. 무리한 속도 훈련보다 레이스 지구력과 이븐 페이싱 완성도에 집중하세요.</li>
+      <li><strong>적정 목표 (+0.1 ~ +2.0 VDOT):</strong> 6~10주의 꾸준한 훈련 블록으로 현실적으로 도달할 수 있는 상승폭입니다.</li>
+      <li><strong>도전적 목표 (+2.1 ~ +4.0 VDOT):</strong> 10~16주의 체계적인 빌드업과 점진적인 장거리주(LSD), 그리고 중간 점검 대회가 필요한 구간입니다.</li>
+      <li><strong>큰 폭의 도약 (+4.0 초과):</strong> 목표 페이스로 바로 훈련하면 과사용 부상 위험이 높습니다. 반드시 <em>현재</em> VDOT 존으로 먼저 6~8주 훈련한 뒤 재측정하세요.</li>
+    </ul>
+
+    <h2>계산 예시 (5K 25:00 · 하프 1:50:00 목표)</h2>
+    <p>최근 <strong>5K 25:00</strong>, 카르보넨 심박수(최대 <strong>185 bpm</strong> / 안정시 <strong>50 bpm</strong>), 목표 대회 <strong>하프 마라톤 1:50:00</strong>을 입력하면 계산기는 정확히 다음 결과를 산출합니다.</p>
+    <ul>
+      <li><strong>현재 VDOT:</strong> <strong>38.3</strong> · 역치 페이스 <strong>5:16/km</strong> (8:29/mi)</li>
+      <li><strong>존 2 (유산소 기반):</strong> <strong>6:04–6:35/km</strong> · <strong>131–145 bpm</strong> (60–70% HRR)</li>
+      <li><strong>예상 기록 비교:</strong> 10K Riegel <strong>52:07</strong> vs VDOT <strong>51:53</strong> · 하프 Riegel <strong>1:55:00</strong> vs VDOT <strong>1:55:04</strong> · 풀코스 Riegel <strong>3:59:47</strong> vs VDOT <strong>3:57:55</strong></li>
+      <li><strong>목표 격차:</strong> 하프 1:50:00은 <strong>VDOT 40.4</strong>(<strong>+2.1 VDOT</strong>, 도전적 목표)에 해당하며, 스플릿 미리보기가 자동으로 하프 1:50:00 기준 5km 구간표로 전환됩니다.</li>
+    </ul>
+
+    <h2>주의사항 및 한계</h2>
+    <p>훈련 브리프는 주간 누적 거리, 부상 이력, 코스 고저차, 경기 당일 날씨를 알지 못합니다. 주 25km를 달리는 5K 25분 러너와 주 65km를 달리는 5K 25분 러너는 VDOT는 같아도 풀코스 완주 내구성이 크게 다릅니다. 여름철 이슬점이 16°C 이상일 때는 <a href="{{ '/ko/heat-pace/' | relative_url }}">더위·습도 페이스 계산기</a>로 목표 페이스를 먼저 보정하세요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>현재 VDOT와 목표 VDOT 중 어느 페이스로 훈련해야 하나요?</summary>
+        <p>반드시 <strong>현재 VDOT</strong> 기준으로 훈련해야 합니다. 아직 도달하지 못한 목표 페이스로 매일 훈련하면 이지런이 그레이존 강도로 변해 피로 누적과 부상 위험이 급격히 커집니다.</p>
+      </details>
+      <details>
+        <summary>저장한 내 기준값은 어디에 보관되나요?</summary>
+        <p>'내 기준값으로 저장'을 누르면 입력값은 사용자 기기의 브라우저 <code>localStorage</code>에만 저장되며 서버로 전송되지 않습니다. '저장 초기화' 버튼으로 언제든 삭제할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>Riegel과 VDOT 예상 기록이 다를 때는 어느 쪽을 믿어야 하나요?</summary>
+        <p>두 모델 중 <strong>더 보수적인(느린) 시간</strong>을 초기 레이스 전략의 기준으로 삼는 것이 안전합니다. 특히 5K 기록으로 풀코스를 예측할 때는 충분한 30km 이상 장거리주 경험이 필수입니다.</p>
+      </details>
+      <details>
+        <summary>코치나 러닝 크루와 브리프를 공유할 수 있나요?</summary>
+        <p>네. '브리프 링크 복사'를 누르면 현재 입력값이 모두 URL 파라미터로 담긴 공유 링크가 생성되며, '인쇄하기' 버튼으로 불필요한 메뉴 없이 깔끔한 훈련 시트로 출력하거나 PDF로 저장할 수 있습니다.</p>
+      </details>
+    </div>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <ul>
+      <li><a href="{{ '/ko/guides/easy-run-gray-zone-overuse/' | relative_url }}">이지런이 과사용 부상을 부르는 이유: 페이스와 심박수 사이의 그레이존 함정</a></li>
+      <li><a href="{{ '/ko/guides/riegel-formula-race-prediction/' | relative_url }}">리겔(Riegel) 공식의 한계와 현실적인 마라톤 예측</a></li>
+      <li><a href="{{ '/ko/guides/marathon-taper-race-week-pacing/' | relative_url }}">마라톤 테이퍼링과 레이스 주간 페이스 전략</a></li>
+    </ul>
+  </section>
+
   {% include related-tools.html %}
 </div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "inLanguage": "ko",
+  "name": "Ryutility 러닝 훈련 브리프",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "url": "https://ryutility.com/ko/brief/",
+  "description": "최근 대회 기록 하나로 Daniels VDOT 훈련 존, 카르보넨·LTHR 심박수 존, Riegel·VDOT 기록 예측, 스플릿 미리보기를 통합 제공하는 무료 러닝 계산기.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "현재 VDOT와 목표 VDOT 중 어느 페이스로 훈련해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "반드시 현재 VDOT 기준으로 훈련해야 하며, 새로운 대회나 타임트라이얼로 체력 향상이 확인된 뒤에 페이스를 상향 조정하는 것이 부상 예방에 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "저장한 내 기준값은 어디에 보관되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사용자 기기의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 저장 초기화 버튼으로 언제든 삭제할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "Riegel과 VDOT 예상 기록이 다를 때는 어느 쪽을 믿어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "두 모델 중 더 보수적인(느린) 기록을 기준으로 레이스 계획을 세우고, 장거리주 소화 능력에 따라 조정하는 것이 안전합니다." }
+    }
+  ]
+}
+</script>
 
 <script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>

@@ -1,8 +1,13 @@
-<section class="related-tools" aria-label="Related calculators">
-  <h2>Try the calculators</h2>
+<section class="related-tools" aria-label="{% if page.lang == 'ko' %}관련 계산기{% else %}Related calculators{% endif %}">
+  <h2>{% if page.lang == 'ko' %}관련 계산기 바로가기{% else %}Try the calculators{% endif %}</h2>
   <div class="related-grid">
+    {% if page.lang == 'ko' %}
+      {% assign tools_source = site.data.tools_ko %}
+    {% else %}
+      {% assign tools_source = site.data.tools %}
+    {% endif %}
     {% for tool_url in page.related_tools %}
-    {% assign tool = site.data.tools | where: "url", tool_url | first %}
+    {% assign tool = tools_source | where: "url", tool_url | first %}
     {% if tool %}
     <a href="{{ tool.url | relative_url }}" class="related-card">
       <strong>{{ tool.name }}</strong>

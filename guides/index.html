@@ -3,14 +3,15 @@ layout: default
 title: Guides — Ryutility
 description: In-depth, no-nonsense guides on training zones, pacing, and race strategy.
 permalink: /guides/
-updated: 2026-10-28
-last_modified_at: 2026-10-28
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <main class="guide-hub">
-  <h1>Guides</h1>
+  <h1>Running &amp; Pacing Guides</h1>
   {% include page-updated.html %}
-  <p class="tagline">In-depth guides on training zones, pacing, and race strategy — no fluff, no filler.</p>
-  <p class="hub-intro">Each guide explains one formula the calculators use, with a worked number and the point where that formula stops being trustworthy. They are written for this site. The date on a card is when that guide was published.</p>
+  <p class="tagline">In-depth guides on training zones, heart-rate physiology, race pacing, heat acclimation, and injury-smart execution.</p>
+  <p class="hub-intro">Calculators give you a starting number, not a decision. Every guide below examines the exercise-physiology model behind one or more Ryutility tools, walks through real numbers from our calculators, and shows the exact conditions — heat, fatigue, GPS drift, under-trained endurance, or gray-zone easy running — where blindly following a formula breaks down. Written by Jiman Ryu, R.Ac., R.TCM.P., from 14+ years of clinical work treating runners and racing marathons.</p>
+
   <div class="guide-grid">
     {% assign sorted_guides = site.guides | sort: "date" | reverse %}
     {% for guide in sorted_guides %}
@@ -21,4 +22,13 @@ last_modified_at: 2026-10-28
     </a>
     {% endfor %}
   </div>
+
+  <section class="home-method">
+    <h2>Recommended reading paths</h2>
+    <ul style="max-width:760px;padding-left:20px;color:var(--text-secondary);line-height:1.75">
+      <li><strong>Dialing in aerobic base &amp; heart rate:</strong> Start with <a href="{{ '/guides/easy-run-gray-zone-overuse/' | relative_url }}">Why Easy Runs Cause Overuse Injuries</a>, then read <a href="{{ '/guides/vdot-vs-heart-rate-zones/' | relative_url }}">VDOT vs. Heart Rate Zones</a> and <a href="{{ '/guides/lactate-threshold-heart-rate-test/' | relative_url }}">How to Find Your LTHR Without a Lab Test</a>.</li>
+      <li><strong>Preparing for a goal marathon or half marathon:</strong> Pair <a href="{{ '/guides/riegel-formula-race-prediction/' | relative_url }}">Using the Riegel Formula (and When It's Wrong)</a> with <a href="{{ '/guides/even-vs-negative-splits/' | relative_url }}">Even vs. Negative Splits</a>, <a href="{{ '/guides/marathon-pacing-strategy-splits/' | relative_url }}">Marathon Pacing Strategy</a>, and <a href="{{ '/guides/marathon-taper-race-week-pacing/' | relative_url }}">Marathon Taper and Race-Week Pacing</a>.</li>
+      <li><strong>Managing heat, humidity, and treadmill miles:</strong> Read <a href="{{ '/guides/running-in-heat-and-humidity/' | relative_url }}">Why Dew Point Matters More Than Temperature</a>, follow the <a href="{{ '/guides/summer-heat-acclimation-protocol/' | relative_url }}">14-Day Summer Heat Acclimation Protocol</a>, and check <a href="{{ '/guides/treadmill-incline-pace/' | relative_url }}">Treadmill 1% Incline</a> when moving workouts indoors.</li>
+    </ul>
+  </section>
 </main>

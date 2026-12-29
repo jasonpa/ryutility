@@ -4,8 +4,8 @@ lang: ko
 title: 스플릿 계산기 — 이븐 & 네거티브 스플릿
 description: 목표 완주 시간에 맞춰 5K, 10K, 하프, 마라톤 구간별 스플릿(km/마일)을 계산하는 무료 러닝 스플릿 플래너. 이븐 페이스와 네거티브 스플릿을 지원하며 인쇄도 가능합니다.
 permalink: /ko/splits/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <style>
   @media print {
@@ -86,13 +86,83 @@ last_modified_at: 2026-11-25
   </div>
 
   <section class="tool-content">
-    <h2>이븐 스플릿 vs 네거티브 스플릿</h2>
-    <p><strong>이븐 스플릿(Even Split)</strong>은 처음부터 끝까지 일정한 페이스로 달리는 전략입니다. 평탄한 코스의 5K·10K에서 에너지 소모가 가장 효율적입니다.</p>
-    <p><strong>네거티브 스플릿(Negative Split)</strong>은 전반부를 약간 여유 있게 시작해 후반부를 더 빠르게 달리는 전략입니다. 하프나 풀코스 마라톤에서 후반 체력 고갈을 막고 강하게 마무리하는 데 유리합니다. 예를 들어 3% 네거티브 스플릿은 첫 구간이 평균보다 약 1.5% 느리게 시작해 마지막 구간이 약 1.5% 빨라지도록 선형 배분하며, 전체 합산 시간은 목표 완주 시간과 정확히 일치합니다.</p>
+    <h2>이븐 스플릿 vs 네거티브 스플릿 계산 원리</h2>
+    <p>이 스플릿 계산기는 5K(5 km), 10K(10 km), 하프 마라톤(21.0975 km), 풀코스 마라톤(42.195 km)의 공식 도로 거리를 기준으로 선택한 단위(1 km, 1 마일, 5 km)마다 구간 기록과 누적 통과 시간을 계산합니다. 마라톤 마지막 구간(40~42.195 km)처럼 잔여 거리가 단위보다 짧은 경우에도 실제 남은 거리 비율에 맞춰 정확히 배분합니다.</p>
+    <ul>
+      <li><strong>이븐 스플릿 (0%):</strong> 출발부터 피니시까지 모든 구간을 동일한 페이스로 배분합니다. 평탄한 5K·10K 대회에서 에너지 효율이 가장 높습니다.</li>
+      <li><strong>네거티브 스플릿 (3% · 6%):</strong> 전반을 약간 여유 있게 시작해 후반을 점진적으로 가속하는 선형 배분 방식입니다. 예를 들어 <strong>3% 네거티브 스플릿</strong>은 첫 구간이 평균보다 약 1.5% 느리게 시작해 마지막 구간이 약 1.5% 빨라지도록 계산한 뒤, 전체 합산 시간이 목표 완주 시간과 오차 없이 일치하도록 정규화합니다.</li>
+    </ul>
+
+    <h2>계산 예시 (풀코스 마라톤 4:00:00 · 5 km 단위)</h2>
+    <ul>
+      <li><strong>이븐 스플릿 (0%):</strong> 평균 <strong>5:41/km</strong>로 매 5 km를 약 <strong>28:26</strong>씩 통과해 하프 2:00:00, 피니시 <strong>4:00:00</strong>에 도달합니다.</li>
+      <li><strong>3% 네거티브 스플릿:</strong> 첫 5 km는 <strong>29:11</strong>(약 5:50/km)로 초반 과속을 억제하고, 점차 가속해 35~40 km 구간을 <strong>27:47</strong>(약 5:33/km)로 통과하며 정확히 <strong>4:00:00</strong>에 완주합니다.</li>
+    </ul>
+
+    <h2>레이스 당일 스플릿 표 활용 팁</h2>
+    <ul>
+      <li><strong>GPS 거리 오차 대비:</strong> 대규모 도심 마라톤에서는 코너링과 고층 빌딩 반사로 워치 GPS 거리가 실제 코스보다 300~800 m 길게 찍히는 일이 흔합니다. 워치 평균 페이스보다 <strong>공식 5 km 거리 표지판의 누적 시간</strong>을 스플릿 표와 대조하세요.</li>
+      <li><strong>급수대·언덕 구간 고려:</strong> 오르막이나 혼잡한 초반 2 km에서는 구간 기록이 5~10초 늦어져도 당황해 바로 만회하려 하지 마세요. 다음 3~5 km에 걸쳐 서서히 리듬을 회복하는 편이 훨씬 안전합니다.</li>
+      <li><strong>손목 페이스 밴드 출력:</strong> 상단의 '스플릿 표 인쇄' 버튼을 누르면 입력 폼과 메뉴가 자동으로 숨겨져 손목 밴드나 PDF로 깔끔하게 출력할 수 있습니다.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>초보 마라토너에게는 이븐과 네거티브 중 어떤 전략이 좋나요?</summary>
+        <p>첫 풀코스나 하프 마라톤이라면 <strong>약한 네거티브 스플릿(3%)</strong>을 권장합니다. 테이퍼링 후 초반 5 km는 유난히 가볍게 느껴져 오버페이스하기 쉬우므로, 의도적으로 km당 5~10초 여유를 두고 출발하는 것이 후반 30 km 이후 체력 붕괴를 막아줍니다.</p>
+      </details>
+      <details>
+        <summary>6% 네거티브 스플릿은 언제 쓰나요?</summary>
+        <p>전반에 긴 오르막이 있거나 출발 구간 인파가 매우 밀집된 대회, 혹은 후반 강한 킥에 자신 있는 숙련 러너가 보수적으로 출발할 때 적합합니다.</p>
+      </details>
+      <details>
+        <summary>목표 시간이 내 현재 체력에 맞는지 어떻게 확인하나요?</summary>
+        <p>스플릿 표를 만들기 전에 <a href="{{ '/ko/predict/' | relative_url }}">레이스 기록 예측기</a>나 <a href="{{ '/ko/brief/' | relative_url }}">훈련 브리프</a>에 최근 6~8주 이내 완주 기록을 넣어 현실적인 목표 범위인지 먼저 검증하세요.</p>
+      </details>
+    </div>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <ul>
+      <li><a href="{{ '/ko/guides/even-vs-negative-splits/' | relative_url }}">이븐 스플릿 vs 네거티브 스플릿: 거리별 최적 전략</a></li>
+      <li><a href="{{ '/ko/guides/marathon-taper-race-week-pacing/' | relative_url }}">마라톤 테이퍼링과 레이스 주간 페이스 전략</a></li>
+    </ul>
   </section>
 
   {% include related-tools.html %}
 </div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "inLanguage": "ko",
+  "name": "Ryutility 스플릿 계산기",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "url": "https://ryutility.com/ko/splits/",
+  "description": "5K, 10K, 하프, 풀코스 마라톤 목표 시간에 맞춰 1km·5km·1마일 단위 이븐 및 네거티브 스플릿 표를 생성하고 인쇄하는 무료 계산기.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "초보 마라토너에게는 이븐과 네거티브 중 어떤 전략이 좋나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "첫 풀코스나 하프 마라톤에서는 초반 오버페이스를 막기 위해 약한 네거티브 스플릿(3%)으로 출발하는 것이 후반 체력 보존에 유리합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "6% 네거티브 스플릿은 언제 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전반 오르막이나 출발 혼잡 구간이 있는 코스, 또는 보수적으로 출발해 후반에 강하게 가속하는 전략을 쓸 때 적합합니다." }
+    }
+  ]
+}
+</script>
 
 <script src="{{ '/assets/js/calc.js' | relative_url }}"></script>
 <script>

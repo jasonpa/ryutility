@@ -3,8 +3,8 @@ layout: default
 title: Running Training Brief — VDOT Zones, Race Predictions & Splits in One View
 description: Enter one recent race result to get your VDOT training zones, Riegel vs. VDOT race predictions, and goal race splits on a single shareable page.
 permalink: /brief/
-updated: 2026-12-07
-last_modified_at: 2026-12-07
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <style>
   .brief-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -208,8 +208,97 @@ last_modified_at: 2026-12-07
   </div>
   </div>
 
+  <section class="tool-content">
+    <h2>What the Training Brief combines</h2>
+    <p>Most runners bounce between three or four separate calculators at the start of a training block — one for training paces, another for heart-rate zones, a third to check whether a marathon goal is realistic, and a fourth to print a split band. The Training Brief runs all four models from a single recent race result using Ryutility's shared math library so every number on the page stays internally consistent.</p>
+    <ul>
+      <li><strong>VDOT training zones (Jack Daniels):</strong> Converts your recent 5K, 10K, half marathon, or marathon time into an oxygen-cost VDOT score, computes threshold pace (speed at 88% of VDOT), and builds five training bands from Easy/Jog (1.25–1.35× threshold) to VO2max (0.90–0.95× threshold).</li>
+      <li><strong>Heart-rate guardrails (Karvonen or Joe Friel %LTHR):</strong> Pairs each pace zone with either Karvonen heart-rate reserve ranges (using max and resting HR) or Joe Friel's five running lactate threshold heart-rate bands (&lt;85% through 100–106%+ of LTHR).</li>
+      <li><strong>Dual race predictions (Riegel vs. VDOT):</strong> Displays Pete Riegel's 1981 power-law prediction (<code>T2 = T1 × (D2 / D1)<sup>1.06</sup></code>) next to Jack Daniels' equivalent VDOT finish times so you can spot immediately when a shorter race over-predicts a marathon.</li>
+      <li><strong>Split preview &amp; countdown:</strong> Generates an even-split table for either your recent distance or your chosen target race, calculates days remaining (<code>D-day</code>) when you enter a race date, and passes all your inputs directly into the detailed individual tools via URL parameters.</li>
+    </ul>
+
+    <h2>How to read the VDOT gap assessment</h2>
+    <p>When you add an optional target race and goal time, the banner compares your target VDOT against your current VDOT and classifies the jump into four practical planning tiers:</p>
+    <ul>
+      <li><strong>Maintain (≤ 0 VDOT):</strong> Your goal sits at or below your current aerobic fitness. Focus on durability, race-specific endurance, and even pacing rather than forcing faster workout paces.</li>
+      <li><strong>Realistic (+0.1 to +2.0 VDOT):</strong> A sustainable single-cycle improvement typically achievable in a 6–10 week focused block with consistent mileage and recovery.</li>
+      <li><strong>Ambitious (+2.1 to +4.0 VDOT):</strong> Requires a full 10–16 week build with progressive long runs and a mid-cycle tune-up race to confirm fitness before locking in race-day splits.</li>
+      <li><strong>Stretch (&gt; +4.0 VDOT):</strong> Training at goal paces immediately carries a high risk of overuse injury or burnout. Train strictly at your <em>current</em> VDOT zones first and re-test after 6–8 weeks.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>Enter a recent <strong>5K in 25:00</strong> with Karvonen heart rate (Max HR <strong>185 bpm</strong>, Resting HR <strong>50 bpm</strong>) and an optional goal of a <strong>Half Marathon in 1:50:00</strong>:</p>
+    <ul>
+      <li><strong>Current VDOT:</strong> <strong>38.3</strong> · Threshold pace: <strong>5:16/km</strong> (8:29/mi).</li>
+      <li><strong>Zone 2 (Base):</strong> <strong>6:04–6:35/km</strong> paired with <strong>131–145 bpm</strong> (60–70% HRR).</li>
+      <li><strong>Race predictions:</strong> 10K Riegel <strong>52:07</strong> vs. VDOT <strong>51:53</strong>; Half Marathon Riegel <strong>1:55:00</strong> vs. VDOT <strong>1:55:04</strong>; Marathon Riegel <strong>3:59:47</strong> vs. VDOT <strong>3:57:55</strong>.</li>
+      <li><strong>Goal gap:</strong> A 1:50:00 half marathon corresponds to <strong>VDOT 40.4</strong> (<strong>+2.1 VDOT</strong>, classified as an <em>ambitious</em> 10–16 week step). The split preview automatically switches to your 1:50:00 half marathon checkpoints every 5 km.</li>
+    </ul>
+
+    <h2>Where an integrated brief stops being reliable</h2>
+    <p>A single brief cannot know your weekly mileage, injury history, or course profile. A 25:00 5K runner averaging 25 km per week and a 25:00 5K runner averaging 65 km per week produce the exact same VDOT score, yet their marathon durability is completely different. Likewise, hot and humid summer forecasts shift heart rate upward at the same pace — use the <a href="{{ '/heat-pace/' | relative_url }}">Heat Pace Calculator</a> whenever dew point climbs above 16°C (60°F).</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Should I train at my current VDOT or my goal VDOT?</summary>
+        <p>Always train at your <strong>current</strong> VDOT until a new race or time trial proves your fitness has moved up. Training off an aspirational marathon time months before your body has adapted turns easy aerobic runs into gray-zone stress and raises injury risk.</p>
+      </details>
+      <details>
+        <summary>Why does the brief show both Riegel and VDOT predictions?</summary>
+        <p>Riegel uses a fixed 1.06 fatigue exponent across all fitness levels, whereas VDOT models oxygen cost across race durations. Comparing both highlights uncertainty: when the two diverge, use the slower (more conservative) time for pacing until long-run workouts confirm you can hold faster splits.</p>
+      </details>
+      <details>
+        <summary>Where is my saved baseline stored?</summary>
+        <p>Clicking "Save as my baseline" stores your inputs locally in your browser's <code>localStorage</code> on that device only. Nothing is sent to a server, and clicking "Clear saved" removes it immediately.</p>
+      </details>
+      <details>
+        <summary>Can I share or print my Training Brief for a coach or running partner?</summary>
+        <p>Yes. "Copy brief link" encodes all current inputs into a shareable URL that loads the exact same brief on another device, and "Print brief" formats the zones, predictions, and splits cleanly onto paper or PDF without navigation chrome.</p>
+      </details>
+    </div>
+  </section>
+
   {% include related-tools.html %}
+  {% include related-guides.html %}
 </div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ryutility Running Training Brief",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "url": "https://ryutility.com/brief/",
+  "description": "Unified running calculator combining Daniels VDOT training zones, Karvonen and Joe Friel LTHR heart-rate zones, Riegel vs. VDOT race predictions, and race split previews.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I train at my current VDOT or my goal VDOT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Always train at your current VDOT until a recent race or time trial confirms higher fitness. Training at an aspirational goal pace too early pushes easy days into gray-zone fatigue and raises overuse injury risk." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the Training Brief show both Riegel and VDOT predictions?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Riegel uses a fixed 1.06 fatigue exponent while VDOT models aerobic oxygen cost across race durations. Showing both lets you see model agreement and choose the more conservative target when they differ." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my saved baseline stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Saved baselines are stored strictly in your own browser localStorage on your device and are never uploaded to a server. You can remove them anytime with the Clear saved button." }
+    }
+  ]
+}
+</script>
 
 <script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>

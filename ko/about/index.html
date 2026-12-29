@@ -4,31 +4,36 @@ lang: ko
 title: Ryutility 소개
 description: Ryutility 운영자 소개, 무료 러닝 계산기의 제작 배경, 그리고 각 도구가 사용하는 공식(Daniels VDOT, Riegel, Karvonen, Tanaka, ACSM)과 한계를 안내합니다.
 permalink: /ko/about/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <main class="content-page">
   <h1>Ryutility 소개</h1>
   {% include page-updated.html %}
 
   <h2>이 사이트는</h2>
-  <p>Ryutility는 로그인이나 불필요한 장식 없이 일상적인 러닝 계산을 빠르게 해결하기 위해 만든 독립 웹 도구 모음입니다. 모바일에서도 깨지지 않고, 즉시 결과를 확인할 수 있도록 가볍게 설계했습니다.</p>
-  <p>처음에는 Jack Daniels의 VDOT 방식에 기반한 <a href="{{ '/ko/run/' | relative_url }}">훈련 존 계산기</a>로 시작해, 현재 페이스, 기록 예측, 심박수 존, 구간 스플릿, 트레드밀 속도·경사도 환산, 더위·습도 보정까지 총 7가지 계산기를 제공하고 있습니다.</p>
+  <p>Ryutility는 로그인이나 복잡한 가입 절차 없이 일상적인 러닝 계산을 정확하게 해결하고, 그 숫자 뒤에 있는 운동생리학적 원리와 한계까지 함께 정리하기 위해 만든 독립 웹 도구·가이드 사이트입니다. 모바일과 데스크톱 어디서나 빠르게 열리고 즉시 결과를 확인할 수 있도록 설계했습니다.</p>
+  <p>처음에는 Jack Daniels의 VDOT 방식에 기반한 <a href="{{ '/ko/run/' | relative_url }}">훈련 존 계산기</a>로 시작해, 현재 페이스, 기록 예측, 심박수 존, 구간 스플릿, 트레드밀 속도·경사도 환산, 더위·습도 보정, 그리고 이 모든 지표를 한 화면에 묶는 <a href="{{ '/ko/brief/' | relative_url }}">훈련 브리프</a>까지 총 8가지 도구와 심층 <a href="{{ '/ko/guides/' | relative_url }}">러닝 가이드</a>를 제공하고 있습니다.</p>
 
   <h2>운영자</h2>
-  <p>Ryutility는 밴쿠버에서 14년 이상 러너들을 진료해 온 한의사(R.Ac., R.TCM.P.)이자 소프트웨어 엔지니어, 그리고 장거리 러너인 <strong>Jiman Ryu</strong>가 개발하고 유지보수합니다. <a href="https://ryu.clinic" target="_blank" rel="noopener">Ryu Clinic Inc.</a>의 독립 소프트웨어·리서치 스튜디오인 <a href="https://ryu.clinic/lab/" target="_blank" rel="noopener">R-Lab</a> 프로젝트의 일환입니다.</p>
-  <p>사용자 계정이나 서버 저장 기록은 전혀 없으며, 오류 제보나 개선 제안은 <a href="{{ '/contact/' | relative_url }}">문의</a> 페이지를 통해 전달하실 수 있습니다.</p>
+  <p>Ryutility는 밴쿠버에서 14년 이상 러너들을 진료해 온 한의사·침구사(R.Ac., R.TCM.P.)이자 소프트웨어 엔지니어, 그리고 장거리 러너인 <strong>Jiman Ryu</strong>가 개발하고 유지보수합니다. <a href="https://ryu.clinic" target="_blank" rel="noopener">Ryu Clinic Inc.</a>의 독립 소프트웨어·리서치 스튜디오인 <a href="https://ryu.clinic/lab/" target="_blank" rel="noopener">R-Lab</a> 프로젝트의 일환입니다.</p>
+  <p>사용자 계정이나 서버 저장 기록은 전혀 없으며(입력값 저장 버튼을 누른 경우에도 사용자 기기의 브라우저 저장소에만 보관됩니다), 오류 제보나 개선 제안은 <a href="{{ '/ko/contact/' | relative_url }}">문의</a> 페이지를 통해 전달하실 수 있습니다.</p>
+
+  <h2>검증 방식</h2>
+  <p>모든 계산기는 사용자 기기의 브라우저 안에서 실행되며, 각 도구 페이지에서 실제 계산에 쓰이는 공유 수식 라이브러리(<code>calc.js</code>)가 자동화 테스트와 동일한 숫자를 생성합니다. 따라서 각 페이지 하단의 계산 예시는 임의로 반올림한 예시가 아니라 실제 계산기가 출력하는 값과 정확히 일치합니다.</p>
 
   <h2>계산 원칙과 출처</h2>
   <ul>
     <li><strong>훈련 존 (VDOT)</strong> — Jack Daniels의 <em>Daniels' Running Formula</em> 기반 VDOT 산출. 역치 페이스를 기준으로 5단계 훈련 구간(Easy ~ VO2max)을 제시하며, VDOT 30~85 범위 밖의 입력은 제외합니다. (<a href="{{ '/ko/run/' | relative_url }}">훈련 존 계산기</a>)</li>
-    <li><strong>레이스 기록 예측</strong> — Pete Riegel(1981) 공식: T2 = T1 × (D2 / D1)<sup>1.06</sup>. (<a href="{{ '/ko/predict/' | relative_url }}">레이스 기록 예측기</a>)</li>
+    <li><strong>레이스 기록 예측</strong> — Pete Riegel(1981) 공식: T2 = T1 × (D2 / D1)<sup>1.06</sup>과 Daniels VDOT 등가 기록을 병렬 비교합니다. (<a href="{{ '/ko/predict/' | relative_url }}">레이스 기록 예측기</a>)</li>
     <li><strong>심박수 존</strong> — Karvonen 예비심박수 방식(1957)과 Joe Friel 러닝 젖산 역치 심박수(%LTHR) 방식을 모두 지원합니다. 나이로 최대심박수를 추정할 때는 "220 − 나이" 대신 Tanaka 등(2001)의 <code>208 − 0.7 × 나이</code>를 사용합니다. (<a href="{{ '/ko/hr-zones/' | relative_url }}">심박수 존 계산기</a>)</li>
     <li><strong>페이스 · 시간 · 거리</strong> — 1마일 = 1.60934 km 및 공식 도로 거리(5 km, 10 km, 21.0975 km, 42.195 km) 기준. (<a href="{{ '/ko/pace/' | relative_url }}">러닝 페이스 계산기</a>)</li>
-    <li><strong>스플릿</strong> — 목표 완주 시간을 공식 거리로 배분하며, 네거티브 스플릿 비율(%) 선택 시 후반이 점진적으로 빨라지도록 선형 보정합니다. (<a href="{{ '/ko/splits/' | relative_url }}">스플릿 계산기</a>)</li>
+    <li><strong>스플릿</strong> — 목표 완주 시간을 공식 거리로 배분하며, 네거티브 스플릿 비율(%) 선택 시 후반이 점진적으로 빨라지도록 선형 보정하되 총합이 목표 시간과 정확히 일치하도록 조정합니다. (<a href="{{ '/ko/splits/' | relative_url }}">스플릿 계산기</a>)</li>
     <li><strong>트레드밀 경사도</strong> — ACSM 러닝 방정식을 단순화한 <code>평지 환산 속도 = 벨트 속도 × (1 + 4.5 × 경사도% / 100)</code>를 적용합니다. (<a href="{{ '/ko/treadmill/' | relative_url }}">트레드밀 페이스 변환기</a>)</li>
+    <li><strong>더위 · 습도 보정</strong> — Magnus-Tetens 근사식으로 이슬점을 계산한 뒤, <code>기온(°F) + 이슬점(°F)</code> 합산 구간에 따른 경험적 감속률(0%~+10.5%)을 적용합니다. (<a href="{{ '/ko/heat-pace/' | relative_url }}">더위·습도 페이스 계산기</a>)</li>
+    <li><strong>훈련 브리프</strong> — 최근 완주 기록 하나로 VDOT 존, Riegel·VDOT 예측 기록, 목표 스플릿을 한 번에 정리하고 인쇄·공유할 수 있는 통합 워크플로입니다. (<a href="{{ '/ko/brief/' | relative_url }}">훈련 브리프</a>)</li>
   </ul>
 
   <h2>주의사항</h2>
-  <p>모든 수치는 훈련 참고용 추정치이며, 의학적 진단이나 전문 코칭 처방을 대체하지 않습니다. 실제 레이스 기록은 기온, 지형, 컨디션, 지구력 훈련량에 따라 달라질 수 있습니다.</p>
+  <p>모든 수치는 훈련 참고용 추정치이며, 의학적 진단이나 전문 코칭 처방을 대체하지 않습니다. 실제 레이스 기록은 기온, 지형, 컨디션, 지구력 훈련량에 따라 달라질 수 있습니다. 자세한 법적 한계는 <a href="{{ '/ko/terms/' | relative_url }}">이용약관</a>을 참고해 주세요.</p>
 </main>

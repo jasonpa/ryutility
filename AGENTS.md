@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Agent entry point for Ryutility. Repo rules and commands are in [CLAUDE.md](CLAUDE.md). This is a public repo: no internal notes, personal data or secrets.
+Agent entry point for Ryutility. Repo rules and commands are in [CLAUDE.md](CLAUDE.md). This is a public repo: no internal notes, monetization or ad-review playbooks, traffic/revenue figures, personal data, or secrets. Keep docs, tests, commit messages, and PR descriptions strictly focused on public code, content quality, and technical SEO.
 
 - Project state: [STATUS.md](STATUS.md). Decisions: [DECISIONS.md](DECISIONS.md).
 

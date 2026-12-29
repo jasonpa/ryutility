@@ -4,8 +4,8 @@ lang: ko
 title: 훈련 존 계산기 — VDOT 기반 5단계 러닝 페이스 & 심박수
 description: 최근 5K 또는 10K 대회 기록을 바탕으로 Jack Daniels VDOT 방식의 5단계 맞춤형 훈련 페이스, 트랙 랩타임, 심박수 존을 계산합니다.
 permalink: /ko/run/
-updated: 2026-12-07
-last_modified_at: 2026-12-07
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <style>
   .tool-heading { max-width: calc(var(--content) + 32px); margin: 0 auto; padding: 24px 16px 4px; }
@@ -291,20 +291,92 @@ last_modified_at: 2026-12-07
 
 <section class="tool-content">
   <h2>VDOT 훈련 존 계산 원리</h2>
-  <p>운동생리학자 Jack Daniels의 <em>Daniels' Running Formula</em> 방정식을 바탕으로, 최근 5K 또는 10K 완주 기록을 산소소비량 지표(VDOT)로 환산한 뒤 역치(Threshold) 페이스를 기준으로 5단계 훈련 페이스를 산출합니다.</p>
+  <p>운동생리학자 Jack Daniels의 <em>Daniels' Running Formula</em> 방정식을 바탕으로, 최근 5K·10K·하프·풀코스 완주 기록을 유산소 산소소비량 지표(VDOT)로 환산한 뒤 역치(Threshold, VDOT의 88% 속도) 페이스를 기준으로 5단계 훈련 페이스를 산출합니다.</p>
   <ul>
-    <li><strong>조깅 / 이지 (Easy)</strong> — 역치 페이스의 1.25–1.35배 (회복, 워밍업)</li>
-    <li><strong>존 2 (Zone 2)</strong> — 역치 페이스의 1.15–1.25배 (유산소 기반 주행)</li>
-    <li><strong>템포 (Tempo)</strong> — 역치 페이스의 1.05–1.10배 (지속주)</li>
-    <li><strong>역치 (Threshold)</strong> — 역치 페이스의 1.00–1.04배 (약 1시간 레이스 강도)</li>
-    <li><strong>VO2max</strong> — 역치 페이스의 0.90–0.95배 (3–5분 고강도 인터벌)</li>
+    <li><strong>조깅 / 이지 (Easy)</strong> — 역치 페이스의 1.25–1.35배 (회복 조깅, 워밍업, 건·관절 부하 경감)</li>
+    <li><strong>존 2 (유산소 기반)</strong> — 역치 페이스의 1.15–1.25배 (모세혈관·미토콘드리아 발달, 주간 거리의 핵심)</li>
+    <li><strong>템포 (Tempo)</strong> — 역치 페이스의 1.05–1.10배 (마라톤~하프 사이의 제어된 지속주)</li>
+    <li><strong>역치 (Threshold)</strong> — 역치 페이스의 1.00–1.04배 (약 1시간 전력 질주에 해당하는 젖산 역치 강도)</li>
+    <li><strong>VO2max</strong> — 역치 페이스의 0.90–0.95배 (3–5분 고강도 인터벌로 최대산소섭취량 자극)</li>
   </ul>
-  <p>심박수 존은 <strong>카르보넨(최대·안정시 심박수, 예비심박수 50–100%)</strong> 방식과 <strong>Joe Friel 러닝 LTHR(젖산 역치 심박수 &lt;85%, 85–89%, 90–94%, 95–99%, 100–106%+)</strong> 방식 중 원하는 기준을 선택해 함께 확인할 수 있습니다. 목표 대회 거리와 목표 기록을 함께 입력하면, 현재 체력 기준 페이스와 목표 기준 페이스의 차이(초/km)를 나란히 비교할 수 있습니다.</p>
+  <p>심박수 존은 <strong>카르보넨(최대·안정시 심박수, 예비심박수 50–100%)</strong> 방식과 <strong>Joe Friel 러닝 LTHR(젖산 역치 심박수 &lt;85%, 85–89%, 90–94%, 95–99%, 100–106%+)</strong> 방식 중 원하는 기준을 선택해 함께 확인할 수 있습니다. 목표 대회 거리와 목표 기록을 추가로 입력하면 현재 체력 기준 페이스와 목표 기준 페이스의 차이(초/km)를 나란히 비교할 수 있습니다.</p>
+
+  <h2>계산 예시 (5K 25:00 · 최대 185 / 안정시 50 bpm)</h2>
+  <ul>
+    <li><strong>VDOT:</strong> <strong>38.3</strong> · 기준 역치 페이스 <strong>5:16/km</strong> (8:29/mi)</li>
+    <li><strong>조깅 / 이지:</strong> <strong>6:35–7:07/km</strong> · 118–131 bpm</li>
+    <li><strong>존 2 (기반):</strong> <strong>6:04–6:35/km</strong> · 131–145 bpm</li>
+    <li><strong>템포:</strong> <strong>5:32–5:48/km</strong> · 151–165 bpm</li>
+    <li><strong>역치 (Threshold):</strong> <strong>5:16/km</strong> · 162–172 bpm</li>
+    <li><strong>VO2max:</strong> <strong>4:45–5:01/km</strong> · 172–185 bpm</li>
+  </ul>
+
+  <h2>공식이 어긋나는 상황과 주의사항</h2>
+  <ul>
+    <li><strong>목표 VDOT으로 바로 훈련하지 마세요:</strong> 목표 비교 기능은 현재와 목표의 격차를 파악하기 위한 도구입니다. 실제 훈련 페이스는 반드시 최근 6~8주 내 실제 완주 기록(현재 VDOT)을 따라야 과사용 부상을 막을 수 있습니다.</li>
+    <li><strong>더위·습도·언덕 코스:</strong> 기온과 이슬점이 올라가면 같은 이지 페이스에서도 심박수가 10~15 bpm 치솟습니다. 이런 날은 <a href="{{ '/ko/heat-pace/' | relative_url }}">더위·습도 페이스 계산기</a>로 페이스를 늦추고 심박수 존 상한선을 우선 지키세요.</li>
+    <li><strong>VDOT 30–85 범위 제한:</strong> 공식이 검증된 생리학 구간 밖의 극단적인 기록은 신뢰도를 지키기 위해 계산을 차단합니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details>
+      <summary>이지(Easy)와 존 2 페이스가 생각보다 너무 느리게 느껴지는데 맞나요?</summary>
+      <p>정상입니다. 많은 아마추어 러너가 평일 이지런을 템포 근처의 '그레이존'에서 달려 피로가 쌓이고 부상을 겪습니다. 대화가 편안한 속도로 존 1~2를 지켜야 주간 거리를 늘리고 포인트 훈련 날 제대로 속도를 낼 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>최근 대회 기록이 없으면 어떤 기록을 입력해야 하나요?</summary>
+      <p>평탄한 공원이나 트랙에서 15분 워밍업 후 전력으로 달린 <strong>5 km 단독 타임트라이얼</strong> 기록을 입력하면 됩니다. 훈련 중 조깅 기록을 넣으면 VDOT가 실제보다 낮게 계산됩니다.</p>
+    </details>
+    <details>
+      <summary>트랙 랩 타임(400m 등)은 어떻게 활용하나요?</summary>
+      <p>입력 패널에서 랩 거리를 200m, 400m, 800m, 1000m 등으로 설정하면 각 훈련 존에 맞는 정확한 트랙 통과 시간(초/분)을 함께 계산해 줍니다. GPS 신호가 튀는 트랙 인터벌에서 특히 유용합니다.</p>
+    </details>
+  </div>
+
+  <h2>함께 읽으면 좋은 가이드</h2>
+  <ul>
+    <li><a href="{{ '/ko/guides/vdot-vs-heart-rate-zones/' | relative_url }}">VDOT 페이스 존 vs 심박수 존: 언제 무엇을 믿어야 할까?</a></li>
+    <li><a href="{{ '/ko/guides/easy-run-gray-zone-overuse/' | relative_url }}">이지런이 과사용 부상을 부르는 이유: 그레이존 함정</a></li>
+    <li><a href="{{ '/ko/guides/lactate-threshold-heart-rate-test/' | relative_url }}">실험실 없이 LTHR(젖산 역치 심박수) 측정하는 30분 필드 테스트</a></li>
+  </ul>
 </section>
 
 <div class="tool-wrap">
   {% include related-tools.html %}
 </div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "inLanguage": "ko",
+  "name": "Ryutility VDOT 훈련 존 계산기",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "url": "https://ryutility.com/ko/run/",
+  "description": "Jack Daniels VDOT 공식과 카르보넨·Joe Friel LTHR 심박수 존을 결합해 5단계 러닝 훈련 페이스와 트랙 랩 타임을 계산하는 무료 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이지(Easy)와 존 2 페이스가 생각보다 너무 느리게 느껴지는데 맞나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "정상입니다. 이지런을 느리게 유지해야 피로가 쌓이지 않고 주간 훈련량과 포인트 훈련의 질을 함께 높일 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "최근 대회 기록이 없으면 어떤 기록을 입력해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "평탄한 코스나 트랙에서 워밍업 후 전력으로 달린 5km 단독 타임트라이얼 기록을 입력하면 정확한 VDOT 훈련 존을 얻을 수 있습니다." }
+    }
+  ]
+}
+</script>
 
 <script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>

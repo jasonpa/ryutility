@@ -4,8 +4,8 @@ lang: ko
 title: 심박수 존 계산기 — 카르보넨(Karvonen) & 역치심박(LTHR)
 description: 최대·안정시 심박수(카르보넨) 또는 젖산 역치 심박수(LTHR)를 입력해 5단계 러닝 훈련 심박수 존(bpm)을 계산합니다.
 permalink: /ko/hr-zones/
-updated: 2026-12-07
-last_modified_at: 2026-12-07
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <div class="tool-wrap">
   <div class="tool-heading">
@@ -89,16 +89,84 @@ last_modified_at: 2026-12-07
 
     <h2>각 존의 훈련 목적</h2>
     <ul>
-      <li><strong>조깅 / 이지 (Easy)</strong> — 회복 조깅, 워밍업</li>
-      <li><strong>존 2 (유산소 기반)</strong> — 대화가 가능한 수준의 유산소 기반 훈련(미토콘드리아·지방 대사 발달)</li>
-      <li><strong>템포 (Tempo)</strong> — 약간 힘들지만 유지 가능한 지속주 강도</li>
-      <li><strong>역치 (Threshold)</strong> — 약 1시간 전력 질주에 해당하는 젖산 역치 강도</li>
+      <li><strong>조깅 / 이지 (Easy)</strong> — 회복 조깅, 워밍업, 건·인대 피로 회복</li>
+      <li><strong>존 2 (유산소 기반)</strong> — 대화가 가능한 수준의 유산소 기반 훈련(미토콘드리아·모세혈관·지방 대사 발달)</li>
+      <li><strong>템포 (Tempo)</strong> — 약간 힘들지만 리듬을 유지할 수 있는 지속주 강도</li>
+      <li><strong>역치 (Threshold)</strong> — 약 45~60분 전력 질주에 해당하는 젖산 역치 강도</li>
       <li><strong>VO2max</strong> — 3~5분 고강도 인터벌로 최대산소섭취량 향상</li>
+    </ul>
+
+    <h2>계산 예시 비교</h2>
+    <ul>
+      <li><strong>카르보넨 방식 (최대 185 bpm · 안정시 50 bpm):</strong> 예비심박수(HRR) = 135 bpm. 존 2(60–70% HRR)는 <strong>131–145 bpm</strong>, 역치(83–90% HRR)는 <strong>162–172 bpm</strong>입니다.</li>
+      <li><strong>Joe Friel %LTHR 방식 (LTHR 170 bpm):</strong> 조깅 &lt;145 bpm, 존 2 <strong>145–151 bpm</strong>, 템포 <strong>153–160 bpm</strong>, 역치 <strong>162–168 bpm</strong>, VO2max <strong>170–180+ bpm</strong>으로 산출됩니다.</li>
+    </ul>
+
+    <h2>심박수 측정 시 주의할 한계</h2>
+    <ul>
+      <li><strong>나이 추정식의 개인차:</strong> Tanaka 공식(<code>208 − 0.7 × 나이</code>)은 기존 "220 − 나이"보다 40세 이상에서 정확하지만, 여전히 개인별 ±10~12 bpm의 유전적 편차가 존재합니다. 가능하면 실측 최대심박수나 30분 LTHR 테스트 값을 입력하세요.</li>
+      <li><strong>광학 손목 센서의 케이던스 락:</strong> 손목 워치 센서는 추운 날이나 인터벌 초반에 실제 심박 대신 발걸음 수(170~185 spm)를 잡는 오류가 잦습니다. 정밀한 존 훈련에는 가슴 스트랩(체스트 밴드)이 훨씬 신뢰도가 높습니다.</li>
+      <li><strong>심박 지연(Lag):</strong> 400m 이하 짧은 인터벌에서는 심박수가 오르기 전에 구간이 끝나므로 <a href="{{ '/ko/run/' | relative_url }}">VDOT 페이스 존</a>을 우선 참고하세요.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>카르보넨과 LTHR 중 어떤 방식을 선택해야 하나요?</summary>
+        <p>30분 단독 타임트라이얼이나 최근 10K 레이스 평균 심박수로 LTHR을 알고 있다면 <strong>LTHR 방식</strong>이 개인의 현재 유산소 적응 상태를 가장 정밀하게 반영합니다. 아직 LTHR을 측정하지 않았다면 안정시 심박수를 넣는 <strong>카르보넨 방식</strong>으로 시작하세요.</p>
+      </details>
+      <details>
+        <summary>안정시 심박수는 언제 측정해야 정확한가요?</summary>
+        <p>아침에 잠에서 깬 직후 침대에서 일어나기 전, 카페인을 섭취하지 않은 상태에서 3~5일간 측정한 평균값을 사용하는 것이 가장 정확합니다.</p>
+      </details>
+      <details>
+        <summary>존 2 심박수로 달리면 너무 느려서 걷게 되는데 정상인가요?</summary>
+        <p>유산소 기반을 쌓기 시작하는 초기나 여름철 습한 날에는 매우 흔한 현상입니다. 오르막에서 잠깐 걸어 심박수를 낮추더라도 4~8주 꾸준히 존 2를 유지하면 같은 심박수에서 페이스가 점차 빨라집니다.</p>
+      </details>
+    </div>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <ul>
+      <li><a href="{{ '/ko/guides/lactate-threshold-heart-rate-test/' | relative_url }}">실험실 없이 젖산 역치 심박수(LTHR) 측정하는 30분 필드 테스트</a></li>
+      <li><a href="{{ '/ko/guides/vdot-vs-heart-rate-zones/' | relative_url }}">VDOT 페이스 존 vs 심박수 존: 언제 무엇을 믿어야 할까?</a></li>
+      <li><a href="{{ '/ko/guides/easy-run-gray-zone-overuse/' | relative_url }}">이지런이 과사용 부상을 부르는 이유: 그레이존 함정</a></li>
     </ul>
   </section>
 
   {% include related-tools.html %}
 </div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "inLanguage": "ko",
+  "name": "Ryutility 심박수 존 계산기",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "url": "https://ryutility.com/ko/hr-zones/",
+  "description": "카르보넨 예비심박수(Tanaka 최대심박수 추정 포함) 및 Joe Friel 러닝 %LTHR 방식으로 5단계 러닝 심박수 존을 계산하는 무료 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "카르보넨과 LTHR 중 어떤 방식을 선택해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "30분 필드 테스트나 10K 레이스로 LTHR을 측정했다면 LTHR 방식이 개인 체력을 가장 잘 반영하며, 아직 측정 전이라면 카르보넨 방식으로 시작하는 것이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "안정시 심박수는 언제 측정해야 정확한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아침 기상 직후 침대에서 일어나기 전 편안한 상태에서 3~5일간 측정한 평균값을 사용하는 것이 가장 정확합니다." }
+    }
+  ]
+}
+</script>
 
 <script src="{{ '/assets/js/calc.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>

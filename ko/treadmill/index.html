@@ -4,8 +4,8 @@ lang: ko
 title: 트레드밀 페이스 변환기 — km/h · mph 속도 & 경사도 환산
 description: 트레드밀 벨트 속도(km/h 또는 mph)를 러닝 페이스(분/km, 분/마일)로 즉시 변환하고, 경사도(%)에 따른 야외 평지 환산 페이스를 계산합니다.
 permalink: /ko/treadmill/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <div class="tool-wrap">
   <div class="tool-heading">
@@ -59,13 +59,85 @@ last_modified_at: 2026-11-25
   </div>
 
   <section class="tool-content">
-    <h2>경사도 보정 원리</h2>
-    <p>벨트 페이스는 <code>3600 ÷ 속도(km/h)</code>로 계산합니다. 예를 들어 12.0 km/h는 <strong>5:00/km</strong>입니다. 여기에 경사도를 올리면 산소 섭취량이 증가하는데, ACSM 러닝 방정식에 따라 <code>평지 환산 속도 = 벨트 속도 × (1 + 4.5 × 경사도% / 100)</code>으로 계산합니다.</p>
-    <p>트레드밀에서 <strong>경사도 1%</strong>를 흔히 권장하는 이유는 실내에서 공기 저항이 없는 만큼의 부하를 보정해 야외 평지 러닝과 유사한 운동 강도를 맞추기 위함입니다.</p>
+    <h2>트레드밀 속도–페이스 변환 및 경사도 보정 원리</h2>
+    <p>트레드밀 계기판은 대부분 시간당 이동 거리(<code>km/h</code> 또는 <code>mph</code>)로 표시되지만, 야외 러너와 훈련 계획표는 거리당 소요 시간(<code>분/km</code> 또는 <code>분/마일</code>)을 기준으로 합니다. 벨트 페이스는 <code>3600 ÷ 속도(km/h)</code>로 정확히 환산되며, <code>1 mph = 1.60934 km/h</code>를 적용합니다.</p>
+    <p>여기에 경사도(%)를 올리면 중력에 맞서 몸을 들어 올리는 수직 에너지가 추가됩니다. 이 계산기는 미국스포츠의학회(ACSM) 러닝 산소소비량 방정식(<code>VO2 = 3.5 + 0.2·v + 0.9·v·grade</code>, 여기서 <em>v</em>는 m/min)을 바탕으로, 경사도에서의 산소 요구량과 동일한 야외 평지 속도를 <code>평지 환산 속도 = 벨트 속도 × (1 + 4.5 × 경사도% / 100)</code>으로 계산합니다.</p>
+
+    <h2>계산 예시</h2>
+    <ul>
+      <li><strong>10.0 km/h · 경사도 0%:</strong> 벨트 페이스는 정확히 <strong>6:00/km</strong> (9:39/mi)이며, 공기 저항이 없는 실내 평지 조건입니다.</li>
+      <li><strong>10.0 km/h · 경사도 1%:</strong> ACSM 공식상 평지 환산 속도는 <code>10.0 × 1.045 = 10.45 km/h</code>로, 야외 평지 <strong>5:44/km</strong> (9:14/mi) 수준의 산소 요구량에 해당합니다.</li>
+      <li><strong>12.0 km/h · 경사도 2%:</strong> 벨트 페이스는 5:00/km이지만, 2% 경사가 더해지면 야외 평지 <strong>4:35/km</strong> (13.08 km/h) 수준의 심폐 부하로 올라갑니다.</li>
+    </ul>
+
+    <h2>실내 러닝 시 주의할 한계 3가지</h2>
+    <ul>
+      <li><strong>실내 열기와 환기 부족:</strong> 트레드밀에는 야외의 맞바람이 없어 땀 증발이 느려집니다. 체육관 온도가 22°C 이상이거나 선풍기가 없으면 1% 경사에서도 심박수가 야외보다 5~10 bpm 높게 오를 수 있습니다.</li>
+      <li><strong>벨트 캘리브레이션 오차:</strong> 상업용 헬스장 트레드밀은 벨트 마모와 모터 장력에 따라 표시 속도와 실제 속도가 3~8%까지 어긋나는 경우가 흔합니다. 숫자만 믿기보다 <a href="{{ '/ko/hr-zones/' | relative_url }}">심박수 존</a>과 호흡 강도를 함께 확인하세요.</li>
+      <li><strong>높은 경사도에서의 근피로:</strong> ACSM 공식은 산소소비량(심폐 부하) 기준이며, 4% 이상 경사에서는 종아리·아킬레스건·둔근에 걸리는 기계적 부하가 평지 러닝과 달라집니다.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>트레드밀 경사도는 무조건 1%로 맞춰야 하나요?</summary>
+        <p>1996년 Jones와 Doust 연구에 따르면 시속 10.5~16 km/h(약 3:45~5:40/km) 구간에서 1% 경사가 야외 공기 저항을 가장 잘 보정합니다. 반면 6:30/km보다 느린 회복 조깅에서는 공기 저항이 매우 작으므로 0~0.5%로 뛰어도 충분합니다.</p>
+      </details>
+      <details>
+        <summary>시속 12 km/h는 러닝 페이스로 몇 분 페이스인가요?</summary>
+        <p><code>3600 ÷ 12 = 300초</code>이므로 정확히 <strong>5:00/km</strong> (8:03/mi)입니다. 1% 경사를 더하면 야외 평지 약 4:47/km 수준의 심폐 강도가 됩니다.</p>
+      </details>
+      <details>
+        <summary>마일(mph) 표시 트레드밀도 바로 변환되나요?</summary>
+        <p>네. 단위에서 <code>mph</code>를 선택하면 km/h와 분/km, 분/마일, 그리고 경사도 환산 평지 페이스를 한 번에 계산합니다. 예를 들어 6.2 mph는 약 10.0 km/h(6:00/km)입니다.</p>
+      </details>
+      <details>
+        <summary>워치 GPS 거리와 트레드밀 계기판 거리가 왜 다른가요?</summary>
+        <p>실내에서는 GPS가 작동하지 않아 워치 가속도계(팔 흔들기)로 보폭을 추정하기 때문입니다. 인터벌이나 일정 속도 훈련은 트레드밀 벨트 속도와 심박수·시간을 기준으로 관리하는 편이 정확합니다.</p>
+      </details>
+    </div>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <ul>
+      <li><a href="{{ '/ko/guides/treadmill-incline-pace/' | relative_url }}">트레드밀 1% 인클라인과 야외 평지 페이스 환산 원리</a></li>
+      <li><a href="{{ '/ko/guides/summer-heat-acclimation-protocol/' | relative_url }}">러너를 위한 14일 여름 더위 적응 프로토콜 (실내 전환 기준)</a></li>
+    </ul>
   </section>
 
   {% include related-tools.html %}
 </div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "inLanguage": "ko",
+  "name": "Ryutility 트레드밀 페이스 변환기",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "url": "https://ryutility.com/ko/treadmill/",
+  "description": "트레드밀 벨트 속도(km/h, mph)를 분/km·분/마일 페이스로 변환하고 ACSM 러닝 방정식으로 경사도별 야외 평지 환산 페이스를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "트레드밀 경사도는 무조건 1%로 맞춰야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "시속 10.5~16 km/h 구간에서는 1% 경사가 야외 공기 저항을 잘 보정하지만, 6:30/km보다 느린 회복 조깅에서는 공기 저항이 작아 0~0.5%도 무방합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "시속 12 km/h는 러닝 페이스로 몇 분 페이스인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3600을 12로 나눈 300초, 즉 정확히 5:00/km(8:03/mi)입니다." }
+    }
+  ]
+}
+</script>
 
 <script src="{{ '/assets/js/calc.js' | relative_url }}"></script>
 <script>
