@@ -2,16 +2,17 @@
 layout: default
 lang: ko
 title: 무료 러닝 계산기 — 페이스, VDOT, 심박수 존 & 레이스 기록 예측
-description: 회원가입이나 불필요한 광고 없이 바로 쓰는 무료 러닝 계산기. 페이스, VDOT 훈련 존, 카르보넨 심박수 존, 대회 기록 예측, 구간 스플릿, 트레드밀·더위 페이스 보정을 제공합니다.
+description: 로그인 없이 브라우저에서 바로 쓰는 무료 러닝 계산기 및 트레이닝 가이드. 페이스, VDOT 훈련 존, 카르보넨·LTHR 심박수 존, 대회 기록 예측, 구간 스플릿, 트레드밀·더위 페이스 보정을 제공합니다.
 permalink: /ko/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <main class="home">
   <h1>무료 러닝 계산기</h1>
   {% include page-updated.html %}
-  <p class="tagline">페이스, VDOT 훈련 존, 심박수, 기록 예측, 스플릿, 트레드밀·더위 보정 — 로그인 없이 바로 계산합니다.</p>
-  <p class="home-intro">Ryutility는 숫자를 바탕으로 훈련하는 러너를 위한 계산기 모음입니다. VDOT 훈련 존, 카르보넨 심박수 존, 목표 페이스, 레이스 기록 예측, 구간 스플릿, 트레드밀·기온 보정까지 모두 검증된 공식에 기반해 브라우저 안에서 즉시 계산합니다.</p>
+  <p class="tagline">페이스, VDOT 훈련 존, 심박수, 기록 예측, 스플릿, 트레드밀·더위 보정 — 로그인 없이 브라우저에서 바로 계산합니다.</p>
+  <p class="home-intro">Ryutility는 숫자와 운동생리학을 바탕으로 훈련하는 러너를 위한 계산기와 가이드 모음입니다. Jack Daniels의 VDOT 훈련 존, 카르보넨·Joe Friel LTHR 심박수 존, 목표 페이스, Riegel·VDOT 레이스 기록 예측, 구간 스플릿, 트레드밀 경사도 보정, 더위·습도 이슬점 보정까지 모두 검증된 공개 공식에 기반해 브라우저 안에서 즉시 계산하며, 각 공식이 현장에서 어디서 어긋나는지 설명하는 <a href="{{ '/ko/guides/' | relative_url }}">러닝 가이드</a>와 함께 제공합니다.</p>
+
   <div class="tool-grid">
     {% for tool in site.data.tools_ko %}
     <a href="{{ tool.url | relative_url }}" class="tool-card">
@@ -23,7 +24,70 @@ last_modified_at: 2026-11-25
   </div>
 
   <section class="home-method">
-    <h2>수치 계산 방식</h2>
-    <p class="home-intro">모든 계산기는 사용자 기기의 브라우저에서 직접 실행되며, 입력값과 계산 공식의 출처를 각 페이지 하단에 명시합니다. 훈련 존은 Jack Daniels의 VDOT, 레이스 예측은 Pete Riegel(1981)의 1.06 지수 공식, 심박수 존은 Karvonen 예비심박수 방식과 Tanaka 등(2001)의 최대심박수 추정식("220 - 나이" 대신)을 사용합니다. 트레드밀 경사도 보정은 ACSM 러닝 방정식을 따릅니다. 자세한 출처와 한계는 <a href="{{ '/ko/about/' | relative_url }}">소개</a> 페이지에서 확인할 수 있습니다.</p>
+    <h2>어떤 계산기부터 시작하면 좋을까요?</h2>
+    <p class="home-intro">훈련 단계와 목적에 맞춰 첫 도구를 선택하면 이지 페이스와 레이스 목표, 날씨 보정치를 혼동하지 않고 깔끔하게 정리할 수 있습니다.</p>
+    <ul style="max-width:760px;padding-left:20px;margin-bottom:20px;color:var(--text-secondary);line-height:1.75">
+      <li><strong>새 훈련 블록을 시작할 때:</strong> <a href="{{ '/ko/brief/' | relative_url }}">러닝 훈련 브리프</a>에 최근 5K·10K·하프·풀코스 기록 하나만 입력하세요. VDOT 훈련 존, 심박수 범위, 예상 기록, 기본 스플릿을 한 화면에서 확인하고 인쇄·저장할 수 있습니다.</li>
+      <li><strong>매일의 이지런 강도와 워치 페이스를 맞출 때:</strong> <a href="{{ '/ko/run/' | relative_url }}">훈련 존 계산기(VDOT)</a>와 <a href="{{ '/ko/hr-zones/' | relative_url }}">심박수 존 계산기</a>(카르보넨·LTHR 지원)를 함께 확인하세요. 평탄한 트랙·템포 훈련은 페이스 중심으로, 피로하거나 더운 날에는 심박수 상한선 중심으로 운영하는 것이 안전합니다.</li>
+      <li><strong>대회 목표 기록과 레이스 전략을 짤 때:</strong> <a href="{{ '/ko/predict/' | relative_url }}">레이스 기록 예측기</a>에서 Riegel과 VDOT 예측치를 나란히 비교한 뒤, <a href="{{ '/ko/splits/' | relative_url }}">스플릿 계산기</a>로 이븐 또는 3% 네거티브 구간 기록표를 출력해 두세요.</li>
+      <li><strong>여름철 혹서기나 실내 트레드밀 훈련 시:</strong> 실내에서는 <a href="{{ '/ko/treadmill/' | relative_url }}">트레드밀 페이스 변환기</a>(ACSM 공식), 덥고 습한 날에는 <a href="{{ '/ko/heat-pace/' | relative_url }}">더위·습도 페이스 계산기</a>로 이슬점 감속률을 먼저 반영하세요.</li>
+    </ul>
+  </section>
+
+  <section class="home-method">
+    <h2>수치 계산 방식과 출처</h2>
+    <p class="home-intro">모든 계산기는 사용자 기기의 브라우저에서 직접 실행되며, 입력값과 계산 공식의 출처를 각 페이지 하단에 투명하게 명시합니다. 훈련 존은 Jack Daniels의 VDOT, 레이스 예측은 Pete Riegel(1981)의 1.06 지수 공식과 VDOT 등가 곡선을 병렬 비교합니다. 심박수 존은 Karvonen 예비심박수 방식(나이 추정 시 "220 - 나이" 대신 Tanaka 등 2001 공식 사용)과 Joe Friel의 러닝 %LTHR 방식을 모두 지원하며, 트레드밀 경사도는 ACSM 러닝 방정식, 더위 보정은 Magnus-Tetens 이슬점 근사식을 따릅니다. 자세한 출처와 운영자 소개는 <a href="{{ '/ko/about/' | relative_url }}">소개</a> 페이지에서, 오류 제보는 <a href="{{ '/ko/contact/' | relative_url }}">문의</a> 페이지에서 확인하실 수 있습니다.</p>
+  </section>
+
+  <section class="guides-teaser" aria-label="최신 러닝 가이드">
+    <h2>주요 러닝 가이드</h2>
+    <p class="home-intro" style="margin-bottom:18px">계산기 숫자 뒤에 숨은 운동생리학 원리와 14년 이상 러너를 진료한 임상 경험을 바탕으로 정리한 실전 해설입니다. 전체 목록은 <a href="{{ '/ko/guides/' | relative_url }}">러닝 가이드</a>에서 확인하세요.</p>
+    <div class="related-grid">
+      <a href="{{ '/ko/guides/easy-run-gray-zone-overuse/' | relative_url }}" class="related-card">
+        <strong>이지런이 과사용 부상을 부르는 이유: 페이스와 심박수 사이의 그레이존 함정</strong>
+        <span>편하게 뛴다고 생각한 평일 러닝이 왜 아킬레스건염·정강이 통증으로 이어지는지 VDOT와 심박수로 점검합니다.</span>
+      </a>
+      <a href="{{ '/ko/guides/lactate-threshold-heart-rate-test/' | relative_url }}" class="related-card">
+        <strong>실험실 없이 젖산 역치 심박수(LTHR) 측정하는 30분 필드 테스트</strong>
+        <span>Joe Friel 30분 필드 테스트 절차, 흔한 페이싱 실수 4가지, 그리고 LTHR 5단계 심박존 적용법을 정리합니다.</span>
+      </a>
+      <a href="{{ '/ko/guides/marathon-taper-race-week-pacing/' | relative_url }}" class="related-card">
+        <strong>마라톤 테이퍼링과 레이스 주간 페이스: 왜 초반 5km가 유난히 가볍게 느껴질까?</strong>
+        <span>테이퍼링으로 글리코겐과 근신경이 회복됐을 때 초반 오버페이스를 피하고 32km 이후를 지키는 실전 전략입니다.</span>
+      </a>
+      <a href="{{ '/ko/guides/summer-heat-acclimation-protocol/' | relative_url }}" class="related-card">
+        <strong>러너를 위한 14일 여름 더위 적응 프로토콜</strong>
+        <span>혈장량 증가와 발한 적응이 일어나는 14일 타임라인, 이슬점별 감속 기준, 실내 트레드밀 전환 시점을 안내합니다.</span>
+      </a>
+      <a href="{{ '/ko/guides/vdot-vs-heart-rate-zones/' | relative_url }}" class="related-card">
+        <strong>VDOT 페이스 존 vs 심박수 존: 언제 무엇을 믿어야 할까?</strong>
+        <span>평지·트랙에서는 페이스, 더위·언덕·피로가 쌓인 날에는 심박수를 기준으로 삼아야 하는 생리학적 이유를 설명합니다.</span>
+      </a>
+      <a href="{{ '/ko/guides/riegel-formula-race-prediction/' | relative_url }}" class="related-card">
+        <strong>리겔(Riegel) 공식의 한계와 현실적인 마라톤 예측</strong>
+        <span>5K 기록으로 풀코스를 예측할 때 왜 낙관적으로 나오는지, VDOT와 함께 보수적인 목표를 잡는 법을 다룹니다.</span>
+      </a>
+    </div>
   </section>
 </main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "inLanguage": "ko",
+  "name": "Ryutility",
+  "url": "https://ryutility.com/ko/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for tool in site.data.tools_ko %}
+    {"@type": "ListItem", "position": {{ forloop.index }}, "name": {{ tool.name | jsonify }}, "url": "https://ryutility.com{{ tool.url }}"}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

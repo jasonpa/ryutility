@@ -3,13 +3,12 @@
 <title>{{ page.title | default: site.title }}</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-{% assign is_ko_paired = false %}
 {% if page.lang == 'ko' %}
   {% assign en_path = page.url | remove_first: '/ko' %}
   <link rel="alternate" hreflang="ko" href="{{ page.url | absolute_url }}">
   <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ en_path | absolute_url }}">
-{% elsif page.url == '/' or page.url == '/brief/' or page.url == '/pace/' or page.url == '/run/' or page.url == '/predict/' or page.url == '/hr-zones/' or page.url == '/splits/' or page.url == '/treadmill/' or page.url == '/heat-pace/' or page.url == '/about/' or page.url == '/guides/' or page.url == '/guides/even-vs-negative-splits/' or page.url == '/guides/riegel-formula-race-prediction/' or page.url == '/guides/treadmill-incline-pace/' or page.url == '/guides/vdot-vs-heart-rate-zones/' %}
+{% elsif page.url == '/' or page.url == '/brief/' or page.url == '/pace/' or page.url == '/run/' or page.url == '/predict/' or page.url == '/hr-zones/' or page.url == '/splits/' or page.url == '/treadmill/' or page.url == '/heat-pace/' or page.url == '/about/' or page.url == '/privacy/' or page.url == '/terms/' or page.url == '/contact/' or page.url == '/guides/' or page.url == '/guides/even-vs-negative-splits/' or page.url == '/guides/riegel-formula-race-prediction/' or page.url == '/guides/treadmill-incline-pace/' or page.url == '/guides/vdot-vs-heart-rate-zones/' or page.url == '/guides/easy-run-gray-zone-overuse/' or page.url == '/guides/lactate-threshold-heart-rate-test/' or page.url == '/guides/marathon-taper-race-week-pacing/' or page.url == '/guides/summer-heat-acclimation-protocol/' %}
   <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
   <link rel="alternate" hreflang="ko" href="{{ '/ko' | append: page.url | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ page.url | absolute_url }}">
@@ -18,7 +17,7 @@
 <link rel="stylesheet" href="{{ '/assets/fonts/pretendard/pretendard.css' | relative_url }}">
 {% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.layout == 'guide' %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ page.title | default: site.title }}">
 <meta property="og:description" content="{{ page.description | default: site.description }}">
@@ -29,3 +28,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ '/assets/og-image.png' | absolute_url }}">
 <meta name="google-adsense-account" content="ca-pub-3204531557601883">
+{% unless page.no_ads or page.url == '/404.html' %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3204531557601883" crossorigin="anonymous"></script>
+{% endunless %}

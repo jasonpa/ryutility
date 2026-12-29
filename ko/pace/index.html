@@ -4,8 +4,8 @@ lang: ko
 title: 러닝 페이스 계산기 — 페이스, 완주 시간 & 거리 계산
 description: 무료 러닝 페이스 계산기. 페이스, 완주 시간, 거리 중 두 가지를 입력하면 나머지 하나와 시속(km/h, mph)을 즉시 계산합니다.
 permalink: /ko/pace/
-updated: 2026-11-25
-last_modified_at: 2026-11-25
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <div class="tool-wrap">
   <div class="tool-heading">
@@ -102,11 +102,18 @@ last_modified_at: 2026-11-25
       <li>시속(km/h) = 3600 ÷ 킬로미터 페이스(초/km)</li>
     </ul>
 
+    <h2>자주 하는 계산 실수 3가지</h2>
+    <ul>
+      <li><strong>페이스와 속도 방향 혼동:</strong> 페이스는 숫자가 <em>작을수록</em> 빠르고(5:00/km &gt; 5:30/km), 속도(km/h)는 숫자가 <em>클수록</em> 빠릅니다. 트레드밀 숫자와 야외 워치 페이스를 오갈 때 <a href="{{ '/ko/treadmill/' | relative_url }}">트레드밀 페이스 변환기</a>와 함께 확인하면 혼동을 줄일 수 있습니다.</li>
+      <li><strong>이지런 기록으로 대회 페이스 산정:</strong> 대회 당일은 테이퍼링과 아드레날린 효과로 평상시 조깅보다 km당 20~40초 이상 빠르게 달립니다. 목표 페이스 산정에는 최근 전력 대회 기록을 사용하고, 훈련 페이스는 <a href="{{ '/ko/run/' | relative_url }}">훈련 존 계산기(VDOT)</a>로 따로 구분하세요.</li>
+      <li><strong>마라톤 마지막 195 m 누락:</strong> 풀코스를 42 km로 어림 계산하면 5:41/km 기준 약 1분 6초의 오차가 생깁니다. 상단의 공식 거리 퀵 버튼(5K, 10K, 하프 21.0975 km, 풀코스 42.195 km)을 사용하면 정확합니다.</li>
+    </ul>
+
     <h2>자주 묻는 질문</h2>
     <div class="faq">
       <details>
         <summary>서브4(4시간 이내) 마라톤 페이스는 얼마인가요?</summary>
-        <p>공식 마라톤 거리 42.195 km를 정확히 4:00:00에 완주하려면 <strong>5:41/km</strong> 페이스가 필요합니다. 실전에서는 급수대 시간과 후반 페이스 저하를 고려해 5:35~5:38/km 수준으로 계획하는 경우가 많습니다.</p>
+        <p>공식 마라톤 거리 42.195 km를 정확히 4:00:00에 완주하려면 <strong>5:41/km</strong> (9:09/mi) 페이스가 필요합니다. 실전에서는 급수대 시간과 GPS 코너링 오차를 고려해 5:36~5:39/km 수준으로 계획하거나 <a href="{{ '/ko/splits/' | relative_url }}">스플릿 계산기</a>로 3% 네거티브 스플릿을 준비하는 경우가 많습니다.</p>
       </details>
       <details>
         <summary>페이스와 속도(km/h)는 어떻게 다른가요?</summary>
@@ -114,9 +121,19 @@ last_modified_at: 2026-11-25
       </details>
       <details>
         <summary>풀코스를 42 km가 아닌 42.195 km로 계산하는 이유는?</summary>
-        <p>공식 마라톤 거리는 42.195 km입니다. 42 km로 어림잡아 계산하면 약 0.195 km(약 1분 이상)의 오차가 생깁니다.</p>
+        <p>국제육상연맹(World Athletics) 공식 마라톤 거리가 42.195 km이기 때문입니다. 42 km로 어림잡아 계산하면 약 1분 이상의 완주 시간 오차가 발생합니다.</p>
+      </details>
+      <details>
+        <summary>마일(min/mi)과 킬로미터(min/km)는 어떻게 환산하나요?</summary>
+        <p>1마일은 1.60934 km이므로 초 단위 km 페이스에 1.60934를 곱하면 마일 페이스가 됩니다. 예를 들어 5:00/km(300초) × 1.60934 ≈ 483초 = 8:03/mi입니다.</p>
       </details>
     </div>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <ul>
+      <li><a href="{{ '/ko/guides/even-vs-negative-splits/' | relative_url }}">이븐 스플릿 vs 네거티브 스플릿: 거리별 최적 전략</a></li>
+      <li><a href="{{ '/ko/guides/treadmill-incline-pace/' | relative_url }}">트레드밀 1% 인클라인과 야외 평지 페이스 환산 원리</a></li>
+    </ul>
   </section>
 
   {% include related-tools.html %}

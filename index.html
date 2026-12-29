@@ -3,14 +3,14 @@ layout: default
 title: Free Running Calculators — Pace, VDOT, Heart Rate Zones & Race Predictor
 description: Free running calculators for pace, VDOT training zones, heart rate zones, race prediction, splits, and treadmill conversion — no sign-up, no clutter.
 permalink: /
-updated: 2026-10-28
-last_modified_at: 2026-10-28
+updated: 2026-12-28
+last_modified_at: 2026-12-28
 ---
 <main class="home">
   <h1>Free running calculators</h1>
   {% include page-updated.html %}
-  <p class="tagline">Pace, training zones, heart rate, race prediction, splits, and treadmill conversion — no account.</p>
-  <p class="home-intro">Ryutility builds calculators for runners who train by numbers — VDOT training zones, heart-rate zones, race pace, race prediction, split strategy, and treadmill conversion, all using established, published methods rather than guesswork. Every calculator is paired with a <a href="{{ '/guides/' | relative_url }}">guide</a> that explains the reasoning behind the numbers, not just the numbers themselves.</p>
+  <p class="tagline">Pace, training zones, heart rate, race prediction, splits, heat adjustment, and treadmill conversion — no account.</p>
+  <p class="home-intro">Ryutility builds calculators and training guides for distance runners who train by numbers — VDOT training zones, Karvonen and LTHR heart-rate zones, race pace, Riegel vs. VDOT race prediction, split strategy, treadmill incline conversion, and heat/humidity adjustment. Every tool runs locally in your browser using published exercise-physiology equations and pairs with an in-depth <a href="{{ '/guides/' | relative_url }}">guide</a> explaining where each formula holds up and where real-world conditions override it.</p>
   <div class="tool-grid">
     {% for tool in site.data.tools %}
     <a href="{{ tool.url | relative_url }}" class="tool-card">
@@ -22,14 +22,26 @@ last_modified_at: 2026-10-28
   </div>
 
   <section class="home-method">
-    <h2>How the numbers are produced</h2>
-    <p class="home-intro">Each calculator runs in your browser and prints the formula it uses underneath the inputs. Training zones start from Jack Daniels' VDOT. Race times use Pete Riegel's 1981 equation with exponent 1.06. Heart-rate zones use the Karvonen reserve method, and an age is turned into max heart rate with the Tanaka, Monahan, and Seals (2001) estimate rather than "220 minus age." Treadmill incline uses the ACSM running equation. Pace, time, distance, and split tables are arithmetic on the official distances: 5 km, 10 km, 21.0975 km, and 42.195 km. The <a href="{{ '/about/' | relative_url }}">About</a> page lists those sources and what the estimates are not. A result that disagrees with the worked example on a tool page is a bug — send the inputs from <a href="{{ '/contact/' | relative_url }}">Contact</a>.</p>
+    <h2>Which calculator should you start with?</h2>
+    <p class="home-intro">Different training questions call for different inputs. Picking the right starting point avoids mixing up race pace, aerobic easy effort, and environmental adjustments:</p>
+    <ul style="max-width:760px;padding-left:20px;margin-bottom:20px;color:var(--text-secondary);line-height:1.75">
+      <li><strong>Starting a new training block:</strong> Begin with the <a href="{{ '/brief/' | relative_url }}">Training Brief</a>. Enter one recent 5K, 10K, half, or marathon finish time to see your VDOT score, five training pace zones, heart-rate ranges, race predictions, and an even-split preview on a single printable sheet.</li>
+      <li><strong>Dialing in daily effort vs. watch pace:</strong> Compare your pace targets in the <a href="{{ '/run/' | relative_url }}">Training Zone Calculator</a> against your cardiac ranges in the <a href="{{ '/hr-zones/' | relative_url }}">Heart Rate Zone Calculator</a> (supporting both Karvonen heart-rate reserve and Joe Friel %LTHR). Use pace on flat tracks and tempo routes, and use heart rate as your ceiling when tired, hilly, or humid.</li>
+      <li><strong>Planning race day:</strong> Run a reality check in the <a href="{{ '/predict/' | relative_url }}">Race Time Predictor</a> (comparing Riegel 1.06 against Daniels' VDOT), then generate a printable pace band in the <a href="{{ '/splits/' | relative_url }}">Splits Calculator</a> with even or 3–6% negative splits.</li>
+      <li><strong>Adjusting for summer or indoor sessions:</strong> Convert belt speed and grade with the <a href="{{ '/treadmill/' | relative_url }}">Treadmill Pace Converter</a> (ACSM running equation) or calculate dew-point slowdown before hot runs with the <a href="{{ '/heat-pace/' | relative_url }}">Heat Pace Calculator</a>.</li>
+    </ul>
   </section>
 
-  {% assign latest_guides = site.guides | sort: "date" | reverse | slice: 0, 3 %}
+  <section class="home-method">
+    <h2>How the numbers are produced</h2>
+    <p class="home-intro">Each calculator runs in your browser and prints the exact formula it uses underneath the inputs. Training zones start from Jack Daniels' VDOT. Race times compare Pete Riegel's 1981 equation (exponent 1.06) against VDOT oxygen-cost equivalents. Heart-rate zones support both the Karvonen reserve method (using Tanaka, Monahan, and Seals 2001 rather than "220 minus age" when estimating max HR) and Joe Friel's running %LTHR bands. Treadmill incline uses the ACSM running equation, and heat adjustment combines Magnus-Tetens dew point with air temperature in Fahrenheit. Pace, time, distance, and split tables use exact arithmetic on official road distances: 5 km, 10 km, 21.0975 km, and 42.195 km. The <a href="{{ '/about/' | relative_url }}">About</a> page lists every published source and the clinical background behind the site. A result that disagrees with the worked example on a tool page is a bug — send the inputs from <a href="{{ '/contact/' | relative_url }}">Contact</a>.</p>
+  </section>
+
+  {% assign latest_guides = site.guides | sort: "date" | reverse | slice: 0, 6 %}
   {% if latest_guides.size > 0 %}
   <section class="guides-teaser" aria-label="Latest guides">
-    <h2>Latest guides</h2>
+    <h2>Latest training guides</h2>
+    <p class="home-intro" style="margin-bottom:18px">Long-form notes on pacing physiology, injury-prevention guardrails, and field testing — written from 14+ years of clinical work with runners and distance racing. Browse all articles in <a href="{{ '/guides/' | relative_url }}">Guides</a>.</p>
     <div class="related-grid">
       {% for guide in latest_guides %}
       <a href="{{ guide.url | relative_url }}" class="related-card">

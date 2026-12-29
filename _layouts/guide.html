@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="{{ page.lang | default: 'en' }}" data-theme="light">
 <head>
   {% include head-meta.html %}
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -7,18 +7,25 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
+    "inLanguage": "{{ page.lang | default: 'en' }}",
     "headline": {{ page.title | jsonify }},
     "description": {{ page.description | jsonify }},
-    "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+    "datePublished": "{{ page.date | default: page.updated | date: '%Y-%m-%d' }}",
+    "dateModified": "{{ page.last_modified_at | default: page.updated | default: page.date | date: '%Y-%m-%d' }}",
     "author": {
       "@type": "Person",
       "name": "Jiman Ryu",
-      "url": "https://ryutility.com/about/"
+      "jobTitle": "R.Ac., R.TCM.P.",
+      "url": "{% if page.lang == 'ko' %}https://ryutility.com/ko/about/{% else %}https://ryutility.com/about/{% endif %}"
     },
     "publisher": {
       "@type": "Organization",
       "name": "Ryutility",
       "url": "https://ryutility.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ page.url | absolute_url | jsonify }}
     },
     "url": {{ page.url | absolute_url | jsonify }}
   }
@@ -27,6 +34,25 @@
 <body>
   {% include header.html %}
   <main class="guide-page">
+    {% if page.lang == 'ko' %}
+    <p class="guide-meta">{{ page.updated | default: page.date | date: "%Y-%m-%d" }}{% if page.category_label %} · {{ page.category_label }}{% endif %}</p>
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.related_tools and page.related_tools.size > 0 %}
+      {% assign primary_tool_url = page.related_tools | first %}
+      {% assign primary_tool = site.data.tools_ko | where: "url", primary_tool_url | first %}
+      {% if primary_tool %}
+      <div class="guide-callout"><p>연결된 계산기</p><p><a href="{{ primary_tool.url | relative_url }}">{{ primary_tool.name }}</a> — {{ primary_tool.short }}</p></div>
+      {% endif %}
+    {% endif %}
+    {{ content }}
+    <aside class="guide-author-bio" aria-label="작성자 소개">
+      <h2>작성자 소개</h2>
+      <p><strong>Jiman Ryu, R.Ac., R.TCM.P.</strong> — 밴쿠버에서 14년 이상 러너들을 진료해 온 한의사·침구사, 소프트웨어 엔지니어, 장거리 러너입니다. <a href="https://ryu.clinic" target="_blank" rel="noopener">Ryu Clinic Inc.</a>의 독립 소프트웨어·리서치 스튜디오 <a href="https://ryu.clinic/lab/" target="_blank" rel="noopener">R-Lab</a>에서 Ryutility를 운영하고 있습니다.</p>
+    </aside>
+    {% if page.related_tools %}
+    {% include tool-links.html %}
+    {% endif %}
+    {% else %}
     <p class="guide-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
     <h1>{{ page.title }}</h1>
     {% if page.related_tools and page.related_tools.size > 0 %}
@@ -70,6 +96,7 @@
         {{ related_guides_html }}
       </div>
     </section>
+    {% endif %}
     {% endif %}
     {% endif %}
   </main>
